@@ -45,14 +45,25 @@ New snapshots are added here. Each file is under GitHub's 100 MB limit.
 
 The density–order model with a mean direction sampled for each locust (`own_direction_model(df, rhs)` in `notebooks/locust_marching/models.py` of jgraving/unwrap). Each fit has 4 chains with 2,000 tuning steps and 3,000 draws, sampled with nutpie (low-rank mass matrix, target_accept 0.9, seed 123).
 
+The input tables of the density × order and order fits have the fingerprint `80445e42…`, and those of the other three `f7f26915…`. They are the same table: every row agrees to within 1e-9, and only the last floating-point bits differ between the computers that built it. Each `*.rows.json.gz` holds the rows its own fit used.
+
 - `locust_density_own_direction_t_densityxt_order.nc` (density × order): passes the study's gates. 0 divergences, max R-hat 1.003, min bulk ESS 1,273, min tail ESS 1,723.
 - `locust_density_own_direction_t_order.nc` (order only): **1 divergence** in 12,000 draws, so it misses the study's gate of 0 divergences. It is kept as it is. Every R-hat and ESS passes: max R-hat 1.005, min bulk ESS 945, min tail ESS 2,003.
+- `locust_density_own_direction_t_densitypt_order.nc` (density + order): passes. 0 divergences, max R-hat 1.007, min bulk ESS 898, min tail ESS 1,709.
+- `locust_density_own_direction_t_density.nc` (density only): passes. 0 divergences, max R-hat 1.004, min bulk ESS 850, min tail ESS 1,800.
+- `locust_density_own_direction_intercept.nc` (intercept only): passes. 0 divergences, max R-hat 1.003, min bulk ESS 822, min tail ESS 1,446.
+
+## `fit_cache/locust_density_mean_direction` — locust density–order model of one mean direction per locust
+
+The simple first model of the density–order study: density × order on the direction and concentration of one mean direction per locust, with no random effects (`mean_direction_model` in `notebooks/locust_marching/models.py`). 4 chains, 2,000 tuning steps, 1,000 draws, seed 123. It passes the study's gates: 0 divergences, max R-hat 1.002, min bulk ESS 5,577, min tail ESS 2,914.
 
 ## `fit_cache/hac_*` — refits on thinned steps (serial-dependence appendix)
 
 The trajectory models refitted to every second step of each animal's path: the density–order final fit on both halves, the locust direction-choice bimodal mixture, the bat vMU and the zebra "+ neighbor alignment" model. The five density–order candidates are also refitted to every third step. Each uses the specification, sampler settings and seed of the study's own pinned fit. The thinned tables come from `notebooks/correlated_steps/data.py` in jgraving/unwrap. The locust mixture is the exception: with the study's 1,000 draws per chain it missed the gates on one locust (R-hat 1.030, bulk ESS 158), so it is sampled with 3,000 (R-hat 1.006, ESS 840). The bat snapshot leaves out the per-step `mu`, `kappa` and `p_goal`, which are rebuilt from the stored draws on load.
 
 `hac_zebra_masked5m_k3_log_lin_M2_every2` is the zebra "+ neighbor alignment" model refitted to every second 5 m step. `hac_zebra_masked2m_k3_log_lin_M2` is the same model fitted to all steps of the zebra table rediscretized at 2 m (predictors standardized within the 2 m table), for the step-length section of the appendix.
+
+`hac_locust_density_own_direction_t_densityxt_order_every2` is the density × order model with a sampled direction for each locust, refitted to every second step (11,988 steps of 444 locusts, the same rows as `hac_locust_density_hier_every2`) with 3,000 draws. It passes the gates: 0 divergences, max R-hat 1.004, min bulk ESS 2,046, min tail ESS 738.
 
 ## `fit_cache/beetles_loio_refit_light_without_7.nc` — LOIO exact refit
 
