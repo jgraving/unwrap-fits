@@ -1,0 +1,15 @@
+{
+  "divergences": 0,
+  "flagged": 0,
+  "max_r_hat": 1.0024256840571455,
+  "min_ess_bulk": 1213.3132807532534,
+  "k": "head3",
+  "seconds": 448.1,
+  "sampler": "pymc",
+  "n_obs": 5862,
+  "tune": 2000,
+  "draws": 2000,
+  "chains": 4,
+  "target_accept": 0.95,
+  "seed": 42
+}
