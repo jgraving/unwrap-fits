@@ -20,7 +20,7 @@ took over the name, so unwrap-fits commits recorded before that date are in the 
 repository leaves out:
 
 - superseded fits (older zebra model ladders, older bat and zebra versions, superseded thinning refits, screening fits);
-- the R thinning refits (`hac_r_*`) other than the five locust density–order fits on every third step, which the R correlated-steps notebook refits on its next run;
+- the R thinning refits (`hac_r_*`) other than the locust density–order and bat vMU ones, which the R correlated-steps notebook refits on its next run;
 - the zebra k-nearest-neighbor sweep (`zebra_knn_log_lin_*`). Its results are in unwrap `assets/zebra_knn/`, and `notebooks/zebra_group_escape/knn_sweep.py` refits it;
 - the zebra squared-speed and 0.1 m shift sensitivity fits (`zebra_masked5m_k3_log_lin_Q0..Q2`, `_shift0p1_M2`). Their results are in unwrap `assets/zebra-group/` and `assets/zebra_log/`.
 
@@ -48,6 +48,12 @@ The trajectory models refitted to every second step of each animal's path: the d
 `hac_zebra_masked5m_k3_log_lin_M2_every2` is the zebra "+ neighbor alignment" model refitted to every second 5 m step. `hac_zebra_masked2m_k3_log_lin_M2` is the same model fitted to all steps of the zebra table rediscretized at 2 m (predictors standardized within the 2 m table), for the step-length section of the appendix.
 
 `hac_r_locust_density_hier_{intercept,t_density,t_order,t_densitypt_order,t_densityxt_order}_every3.rds` are the R (brms, CmdStan 2.40.0) versions of the five density–order candidates on every third step (8,071 steps, 444 locusts), with the wider priors described above. They have 4 chains, 9,000 iterations with 2,000 warmup, adapt_delta 0.97 and seed 123. All five have 0 divergences, max R-hat at most 1.004 and bulk ESS of at least 3,000.
+
+`locust_d_final.rds` (density × order) and `locust_d_hier_{Intercept_only,Density,Order,Density_Order}.rds` are the R versions of the five density–order candidates on every step (23,740 steps, 444 locusts), and `hac_r_locust_density_hier_every2.rds` and `..._every2_other.rds` are the density × order model on each half of the steps. They have the same priors and settings as the every-third-step fits. All seven have 0 divergences, max R-hat at most 1.004, and bulk and tail ESS of at least 1,700.
+
+In all of these R locust density–order fits, locusts under the same stimulus share one mean direction. **The paper no longer uses that model.** It gives each locust its own mean direction instead. These fits are kept as a record.
+
+`bats_fit_mix_h2.rds` and `hac_r_bats_vmu_h2_every2.rds` are the R versions of the bat vMU mixture, on every step and on every second step, with the LogNormal(log 30, 0.5) prior on the between-bat concentration of directions. They have 4 chains, 4,000 iterations with 2,000 warmup and seed 123. Both have 0 divergences, max R-hat at most 1.008, bulk ESS of at least 700 and tail ESS of at least 1,300.
 
 ## `fit_cache/beetles_loio_refit_light_without_7.nc` — LOIO exact refit
 
