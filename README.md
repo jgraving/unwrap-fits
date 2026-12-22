@@ -92,10 +92,6 @@ Two refits of the bat vMU (`bats_vmu_h2`) that differ only in their treatment te
 
 They use the same priors, sampler settings and seed as `bats_vmu_h2` (4 chains, tune 2000, draws 4000, target_accept 0.9, seed 123). They were fitted with `notebooks/bat_homing/loio/fit.py` in jgraving/unwrap. Gates (`*.gate.json`): pooled R-hat 1.005, bulk ESS 964, tail ESS 1628, 0 divergences; null R-hat 1.004, bulk ESS 1065, tail ESS 1917, 0 divergences. The between-bat concentration of directions has a LogNormal(log 30, 0.5) prior.
 
-## How to cite
-
-See [`CITATION.bib`](CITATION.bib). Also cite the study and data deposit of each dataset a fit uses (<https://circularstats.org/unwrap/datasets/>).
-
 ## `fit_cache/hac_locust_density_own_direction_*_integrated_every*` — the full locust density–order model on thinned steps
 
 `own_direction_model(df, rhs, integrate=True)` of jgraving/unwrap (each locust's mean direction integrated out), refitted by `notebooks/correlated_steps/fit.py` with 4 chains, 2,000 tuning steps, 1,000 draws and seed 123. All seven pass the gates with 0 divergences.
@@ -115,6 +111,10 @@ See [`CITATION.bib`](CITATION.bib). Also cite the study and data deposit of each
 ## `fit_cache/locust_density_own_direction_t_densityxt_order_integrated_log_*` — log link in the full locust model
 
 The integrated density × order model on all steps with a log link instead of softplus: on both concentrations with matched (`log_matched`) or wide (`log_wide`) priors, on the headings' concentration only (`log_kappa_only`), or on the agreement between locusts only (`log_kmu_only`). The links and priors are in each `.meta.json`; `notebooks/locust_marching/own_direction_link.py` fits and compares them. Same sampler settings and seed. All four pass the gates with 0 divergences (max R-hat 1.007, min bulk ESS 963, min tail ESS 1,125). They are a comparison and not used by the study.
+
+## How to cite
+
+See [`CITATION.bib`](CITATION.bib). Also cite the study and data deposit of each dataset a fit uses (<https://circularstats.org/unwrap/datasets/>).
 
 ## License
 
