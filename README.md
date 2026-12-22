@@ -5,7 +5,7 @@ Model fit snapshots pinned by [jgraving/unwrap](https://github.com/jgraving/unwr
 ## Provenance
 
 These 137 files were copied from [jgraving/unwrap-fits-archive](https://github.com/jgraving/unwrap-fits-archive) at commit
-`0022b6bbdedd3397f4c4ad8dcb5c0caf30cc2458`, byte-identical and at the same paths. `SHA256SUMS` lists a checksum
+`0022b6bbdedd3397f4c4ad8dcb5c0caf30cc2458`, byte-identical and at the same paths, except the beetle LOIO tables, which were in `loio/beetle_light/`. `SHA256SUMS` lists a checksum
 for each one, and every checksum matches the archive's own `SHA256SUMS`. Run `sha256sum -c SHA256SUMS` to check them.
 
 The archive is read-only. It was named unwrap-fits until 2026-12-22, when this repository (then unwrap-fits-slim)
@@ -42,7 +42,11 @@ The trajectory models refitted to every second step of each animal's path: the d
 
 ## `fit_cache/beetles_loio_refit_light_without_7.nc` — LOIO exact refit
 
-The beetle light model refitted without beetle 7, whose PSIS LOIO estimate had Pareto k̂ 0.74. It uses the same priors, sampler settings and seed as `beetles_fit` (4 chains × 2,000 draws, seed 42). It had 0 divergences and max R-hat 1.003. Its held-out score and the LOIO tables are in `loio/beetle_light/`, made by `notebooks/beetle_light_pollution/exact_loio.py` in jgraving/unwrap.
+The beetle light model refitted without beetle 7, whose PSIS LOIO estimate had Pareto k̂ 0.74. It uses the same priors, sampler settings and seed as `beetles_fit` (4 chains × 2,000 draws, seed 42). It had 0 divergences and max R-hat 1.003. It was made by `notebooks/beetle_light_pollution/exact_loio.py` in jgraving/unwrap.
+
+## `fit_cache/beetles_loio_{light,pooled,additive,baseline}.csv` — beetle LOIO tables
+
+Each beetle's leave-one-individual-out ELPD and Pareto k̂ (PSIS) under the four beetle models, for the comparison panel of the beetle figure. Written by `notebooks/beetle_light_pollution/fit.py --loio` in jgraving/unwrap. In the archive, and in this repository before they moved, they are `loio/beetle_light/loio_{light,pooled,additive,baseline}.csv`.
 
 ## `fit_cache/bats_vmu_h2_{pooled,null}` — bat treatment codings for LOIO
 
