@@ -13,6 +13,14 @@ Added or replaced since:
 - the bat vMU fits (`bats_vmu_h2`, `_pooled`, `_null`, `bats_vmu_sd_v1`, `hac_bats_vmu_h2_every2`), refitted with a LogNormal(log 30, 0.5) prior on the between-bat concentration of directions (SD 0.1 before), and their leave-one-bat-out tables in `loio/bat_treatment/`;
 - the locust density–order fits (`locust_density_hier*`, `hac_locust_density_hier_*`), refitted with Normal(0, 2) priors on the concentration slopes and HalfNormal(2) on the between-animal SD. `locust_density_hier` holds the same draws as `locust_density_hier_t_densityxt_order`, with the intercepts on Bambi's uncentred scale. The tuning draws are left out.
 
+This branch adds the R fits of the full locust model, with a mean direction for each locust (Stan, jgraving/unwrap#577):
+
+- `fit_cache/locust_d_own_direction_{Density_x_Order,Density_Order,Order}.rds`: softplus links, 4 chains of 2,000 draws. They pass the sampling checks and match the Python fits.
+- `fit_cache/failed/locust_d_own_direction_{Density,Intercept_only}.rds`: the same settings, but **they fail the sampling checks** (R-hat 1.0104 and bulk ESS 387; R-hat 1.0102). Do not use them.
+- `loio/locust_own_direction_r/`: leave-one-individual-out (LOIO) scores and mean direction of each locust, for all five.
+
+These are first fits that check the Stan program. All five will be replaced by fits with 4,000 draws per chain.
+
 The earlier versions of these files are in the archive. Both changes are described in jgraving/unwrap#563.
 
 The archive is read-only. It was named unwrap-fits until 2026-12-22, when this repository (then unwrap-fits-slim)
