@@ -1,0 +1,93 @@
+{
+  "data_sha256": "b23c3b16101ac2398b426dbc862c561197ec9ed75b5fc99ac505eb59bb887eee",
+  "extra": {
+    "chains": 4,
+    "draws": 2000,
+    "formula": "Heading ~ offset(GroupHeading) + Approach + (1 | Track) | kappa ~ Approach * (SpeedZ) + (1 + Approach + SpeedZ | Track)",
+    "model": "zebra_masked5m_k3_log_lin_spread Self",
+    "n_obs": 5862,
+    "seed": 42,
+    "target_accept": 0.95,
+    "tune": 2000
+  },
+  "n_posterior_vars": 14,
+  "posterior_shapes": {
+    "1|Track": [
+      4,
+      2000,
+      59
+    ],
+    "1|Track_kappa": [
+      4,
+      2000
+    ],
+    "Approach": [
+      4,
+      2000
+    ],
+    "Intercept": [
+      4,
+      2000
+    ],
+    "kappa_1|Track": [
+      4,
+      2000,
+      59
+    ],
+    "kappa_1|Track_sigma": [
+      4,
+      2000
+    ],
+    "kappa_Approach": [
+      4,
+      2000
+    ],
+    "kappa_Approach:SpeedZ": [
+      4,
+      2000
+    ],
+    "kappa_Approach|Track": [
+      4,
+      2000,
+      59
+    ],
+    "kappa_Approach|Track_sigma": [
+      4,
+      2000
+    ],
+    "kappa_Intercept": [
+      4,
+      2000
+    ],
+    "kappa_SpeedZ": [
+      4,
+      2000
+    ],
+    "kappa_SpeedZ|Track": [
+      4,
+      2000,
+      59
+    ],
+    "kappa_SpeedZ|Track_sigma": [
+      4,
+      2000
+    ]
+  },
+  "posterior_vars": [
+    "1|Track",
+    "1|Track_kappa",
+    "Approach",
+    "Intercept",
+    "kappa_1|Track",
+    "kappa_1|Track_sigma",
+    "kappa_Approach",
+    "kappa_Approach:SpeedZ",
+    "kappa_Approach|Track",
+    "kappa_Approach|Track_sigma",
+    "kappa_Intercept",
+    "kappa_SpeedZ",
+    "kappa_SpeedZ|Track",
+    "kappa_SpeedZ|Track_sigma"
+  ],
+  "sha256": "8b2cdae064550a2dc27df6258784633f489fc927a4f3a41a0b9936633dd98476"
+}
