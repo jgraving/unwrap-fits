@@ -1,0 +1,114 @@
+{
+  "data_sha256": "7681b2d21f4ccac9c55730fa23ce3de2d16a77908050bf24422c47220eeb8988",
+  "extra": {
+    "chains": 4,
+    "draws": 2000,
+    "formula": "Heading ~ offset(GroupHeading) + Approach + (1 | Track) | kappa ~ Approach * (SpeedZ + NeighborSpeedZ) + (1 + Approach + SpeedZ + NeighborSpeedZ | Track)",
+    "model": "zebra_masked5m_k3_log_lin_align01 + neighbor speed",
+    "n_obs": 5862,
+    "seed": 42,
+    "target_accept": 0.95,
+    "tune": 2000
+  },
+  "n_posterior_vars": 18,
+  "posterior_shapes": {
+    "1|Track": [
+      4,
+      2000,
+      59
+    ],
+    "1|Track_kappa": [
+      4,
+      2000
+    ],
+    "Approach": [
+      4,
+      2000
+    ],
+    "Intercept": [
+      4,
+      2000
+    ],
+    "kappa_1|Track": [
+      4,
+      2000,
+      59
+    ],
+    "kappa_1|Track_sigma": [
+      4,
+      2000
+    ],
+    "kappa_Approach": [
+      4,
+      2000
+    ],
+    "kappa_Approach:NeighborSpeedZ": [
+      4,
+      2000
+    ],
+    "kappa_Approach:SpeedZ": [
+      4,
+      2000
+    ],
+    "kappa_Approach|Track": [
+      4,
+      2000,
+      59
+    ],
+    "kappa_Approach|Track_sigma": [
+      4,
+      2000
+    ],
+    "kappa_Intercept": [
+      4,
+      2000
+    ],
+    "kappa_NeighborSpeedZ": [
+      4,
+      2000
+    ],
+    "kappa_NeighborSpeedZ|Track": [
+      4,
+      2000,
+      59
+    ],
+    "kappa_NeighborSpeedZ|Track_sigma": [
+      4,
+      2000
+    ],
+    "kappa_SpeedZ": [
+      4,
+      2000
+    ],
+    "kappa_SpeedZ|Track": [
+      4,
+      2000,
+      59
+    ],
+    "kappa_SpeedZ|Track_sigma": [
+      4,
+      2000
+    ]
+  },
+  "posterior_vars": [
+    "1|Track",
+    "1|Track_kappa",
+    "Approach",
+    "Intercept",
+    "kappa_1|Track",
+    "kappa_1|Track_sigma",
+    "kappa_Approach",
+    "kappa_Approach:NeighborSpeedZ",
+    "kappa_Approach:SpeedZ",
+    "kappa_Approach|Track",
+    "kappa_Approach|Track_sigma",
+    "kappa_Intercept",
+    "kappa_NeighborSpeedZ",
+    "kappa_NeighborSpeedZ|Track",
+    "kappa_NeighborSpeedZ|Track_sigma",
+    "kappa_SpeedZ",
+    "kappa_SpeedZ|Track",
+    "kappa_SpeedZ|Track_sigma"
+  ],
+  "sha256": "d201b3989a0c2cc10ab01f795d4cd6677f0471c373cfce3ced94c4d7a175a7a0"
+}

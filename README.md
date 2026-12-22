@@ -15,6 +15,8 @@ Added or replaced since:
 
 The earlier versions of these files are in the archive. Both changes are described in jgraving/unwrap#563.
 
+Also added: the zebra fits whose names contain `_align01`, with neighbor alignment as the 0 to 1 score (see the Zebra paragraph below), and the rows of their four tables in `fit_cache/data_rows/`. The fits they follow, without `_align01`, are unchanged.
+
 The archive is read-only. It was named unwrap-fits until 2026-12-22, when this repository (then unwrap-fits-slim)
 took over the name, so unwrap-fits commits recorded before that date are in the archive. It also holds the fits this
 repository leaves out:
@@ -39,13 +41,15 @@ Tracking issues: https://github.com/jgraving/unwrap/issues/549, and https://gith
 
 Zebra: `zebra_masked5m_k3_log_lin_M0..M4` (and the R `_v1` fits) are the models in use. Their group predictors come from the 3 nearest neighbors. Own speed and neighbor distance are standardized on the log scale, own speed enters as a straight line, and neighbor speed is a shifted geometric mean over the 3 nearest neighbors, `exp(mean(log((d + 0.05 m) / dt)))` (jgraving/unwrap#485). `zebra_masked5m_log_lin_M0..M4` are the same five models on the all-neighbor table (`UNWRAP_ZEBRA_NEIGHBOR_K=all`), for the sensitivity analysis. `zebra_masked5m_k3_log_lin_loio_v1` is the R leave-one-zebra-out cache.
 
+In the fits above, neighbor alignment enters as the log of the von Mises concentration it implies, which needs an upper bound of 0.99. `zebra_masked5m_k3_log_lin_align01_M0..M4` and `zebra_masked5m_log_lin_align01_M0..M4` are the same models with neighbor alignment as the 0 to 1 score itself, a straight line on log kappa, with the same priors, sampler settings and seed (4 chains x 2,000 draws, tune 2,000, target_accept 0.95, seed 42). Over these ten fits and the two `hac_*_align01_*` refits: 0 divergences, max R-hat 1.0058, min bulk ESS 1,111. `notebooks/zebra_group_escape/alignment_form.py` in jgraving/unwrap compares the two forms.
+
 New snapshots are added here. Each file is under GitHub's 100 MB limit.
 
 ## `fit_cache/hac_*` — refits on thinned steps (serial-dependence appendix)
 
 The trajectory models refitted to every second step of each animal's path: the density–order final fit on both halves, the locust direction-choice bimodal mixture, the bat vMU and the zebra "+ neighbor alignment" model. The five density–order candidates are also refitted to every third step. Each uses the specification, sampler settings and seed of the study's own pinned fit. The thinned tables come from `notebooks/correlated_steps/data.py` in jgraving/unwrap. The locust mixture is the exception: with the study's 1,000 draws per chain it missed the gates on one locust (R-hat 1.030, bulk ESS 158), so it is sampled with 3,000 (R-hat 1.006, ESS 840). The bat snapshot leaves out the per-step `mu`, `kappa` and `p_goal`, which are rebuilt from the stored draws on load.
 
-`hac_zebra_masked5m_k3_log_lin_M2_every2` is the zebra "+ neighbor alignment" model refitted to every second 5 m step. `hac_zebra_masked2m_k3_log_lin_M2` is the same model fitted to all steps of the zebra table rediscretized at 2 m (predictors standardized within the 2 m table), for the step-length section of the appendix.
+`hac_zebra_masked5m_k3_log_lin_M2_every2` is the zebra "+ neighbor alignment" model refitted to every second 5 m step. `hac_zebra_masked2m_k3_log_lin_M2` is the same model fitted to all steps of the zebra table rediscretized at 2 m (predictors standardized within the 2 m table), for the step-length section of the appendix. `hac_zebra_masked5m_k3_log_lin_align01_M2_every2` and `hac_zebra_masked2m_k3_log_lin_align01_M2` are the same two refits with neighbor alignment as the 0 to 1 score.
 
 ## `fit_cache/beetles_loio_refit_light_without_7.nc` — LOIO exact refit
 
