@@ -1,10 +1,13 @@
 {
+  "data_sha256": "f7f2691511d3a6b034ce0349adbcc14e815d21d9b056b4eb15633e645e47b268",
   "extra": {
+    "adaptation": "low_rank",
     "chains": 4,
     "draws": 1000,
-    "init": "jitter+adapt_diag",
+    "intercepts": "uncentred",
+    "kappa_priors": "slopes Normal(0, 2), interaction Normal(0, 2), between-animal SD HalfNormal(2)",
     "model": "locust_density_hier",
-    "omit_offsets": false,
+    "sampler": "nutpie",
     "seed": 123,
     "target_accept": 0.9,
     "tune": 2000
@@ -71,5 +74,5 @@
     "t_density:t_order",
     "t_order"
   ],
-  "sha256": "fcea4676fe2f1005b86835bad304e708bc157e9d679da43b26ee039e7ede3d5a"
+  "sha256": "2929e5a26be90fcd2ff25d9d4d78ec4a28b27ab8213d60a291609daf58efeab6"
 }

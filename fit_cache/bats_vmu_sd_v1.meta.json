@@ -1,8 +1,10 @@
 {
+  "data_sha256": "92abb22f6c8a9217d96d1944258ffcdbaa5fae026e27347fc3cf965d291f8dfa",
   "extra": {
     "draws": 2000,
     "log_likelihood": true,
     "model": "vmu_mixture_full",
+    "mu_tag_kappa_prior": "LogNormal(log 30, 0.5)",
     "seed": 123,
     "stripped": [
       "log_likelihood",
@@ -84,5 +86,5 @@
     "sigma_kappa_tag",
     "sigma_p_tag"
   ],
-  "sha256": "7bacdea894ea6fa422e5dae077ab2b37e7ffcd26f81c9b9c39d3a232d92c2f7a"
+  "sha256": "98bf9c62a9c8807e5e47466a7ae04fd8b779e0ec59288346dc1f77474f7ffbbc"
 }
