@@ -1,32 +1,10 @@
 {
-  "data_sha256": "7b374986c5d39c098abadeed9ade4c3ad60433a4dc51c11ea7c6afdf7c3cbabd",
-  "data_summary": {
-    "columns": {
-      "HeadingRadians": {
-        "abs_sum": 12222.6417209443,
-        "dtype": "float64",
-        "max": 3.140969499,
-        "min": -3.1384967766,
-        "nan": 0,
-        "sum": -105.3070466901,
-        "sum_sq": 18501.170610723075,
-        "weighted_sum": 269.4395749885085
-      },
-      "tag": {
-        "dtype": "text",
-        "sha256": "b16e75ee86e22c67bcd47a486f9be66522cc9ccea93285ab5d99018c0321c899"
-      },
-      "treatment": {
-        "dtype": "text",
-        "sha256": "14787a684e999f7cd3def8dda63510909cf9e1430a357a29cabd213ebce5e0e0"
-      }
-    },
-    "rows": 13573
-  },
+  "data_sha256": "cab4c6dcea063dd04e42049ea5d068fba7f546c7a05432367b3fed0d1d29f882",
   "extra": {
     "draws": 4000,
     "log_likelihood": true,
     "model": "vmu_mixture_full",
+    "mu_tag_kappa_prior": "LogNormal(log 30, 0.5)",
     "seed": 123,
     "stripped": [
       "log_likelihood",
@@ -108,5 +86,5 @@
     "sigma_kappa_tag",
     "sigma_p_tag"
   ],
-  "sha256": "0a458c6b7a2bd5b5dc56ef572559d625bfbbb6453648d4f4d66b62fd007c2ad0"
+  "sha256": "da09b33f21ef2e5285a6f1d54827507d4ab8f2482788775c45c76a792c884999"
 }

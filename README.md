@@ -55,7 +55,7 @@ Two refits of the bat vMU (`bats_vmu_h2`) that differ only in their treatment te
 - `bats_vmu_h2_pooled.nc`: one eye-cover indicator (Eye cover, + Magnet and + Anosmia against Control) in place of the three group contrasts in `mu`, `kappa` and the directed weight.
 - `bats_vmu_h2_null.nc`: no treatment terms.
 
-They use the same priors, sampler settings and seed as `bats_vmu_h2` (4 chains, tune 2000, draws 4000, target_accept 0.9, seed 123). They were fitted with `notebooks/bat_homing/loio/fit.py` in jgraving/unwrap. Gates (`*.gate.json`): pooled R-hat 1.006, bulk ESS 1018, tail ESS 1794, 0 divergences; null R-hat 1.004, bulk ESS 1337, tail ESS 2124, 0 divergences.
+They use the same priors, sampler settings and seed as `bats_vmu_h2` (4 chains, tune 2000, draws 4000, target_accept 0.9, seed 123). They were fitted with `notebooks/bat_homing/loio/fit.py` in jgraving/unwrap. Gates (`*.gate.json`): pooled R-hat 1.005, bulk ESS 964, tail ESS 1628, 0 divergences; null R-hat 1.004, bulk ESS 1065, tail ESS 1917, 0 divergences. The between-bat concentration of directions has a LogNormal(log 30, 0.5) prior.
 
 ## How to cite
 

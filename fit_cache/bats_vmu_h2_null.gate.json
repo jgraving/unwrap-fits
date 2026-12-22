@@ -1,10 +1,10 @@
 {
- "max_rhat": 1.004436035390938,
- "min_ess_bulk": 1336.7351365897969,
- "min_ess_tail": 2124.353922811393,
+ "max_rhat": 1.0042299722747703,
+ "min_ess_bulk": 1065.4639257545764,
+ "min_ess_tail": 1917.3915568814482,
  "divergences": 0,
  "worst_rhat_param": "eta_kappa0",
- "worst_ess_param": "eta_kappa0",
- "seconds": 1726,
+ "worst_ess_param": "mu0",
+ "seconds": 1824,
  "ok": true
 }
