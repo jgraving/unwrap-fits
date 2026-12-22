@@ -45,6 +45,7 @@ New snapshots are added here. Each file is under GitHub's 100 MB limit.
 
 The density–order model with a mean direction sampled for each locust (`own_direction_model(df, rhs)` in `notebooks/locust_marching/models.py` of jgraving/unwrap). Each fit has 4 chains with 2,000 tuning steps and 3,000 draws, sampled with nutpie (low-rank mass matrix, target_accept 0.9, seed 123).
 
+- `locust_density_own_direction_t_densityxt_order.nc` (density × order): passes the study's gates. 0 divergences, max R-hat 1.003, min bulk ESS 1,273, min tail ESS 1,723.
 - `locust_density_own_direction_t_order.nc` (order only): **1 divergence** in 12,000 draws, so it misses the study's gate of 0 divergences. It is kept as it is. Every R-hat and ESS passes: max R-hat 1.005, min bulk ESS 945, min tail ESS 2,003.
 
 ## `fit_cache/hac_*` — refits on thinned steps (serial-dependence appendix)
