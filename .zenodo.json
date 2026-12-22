@@ -1,0 +1,46 @@
+{
+  "title": "unwrap-fits: model fits for Unwrapping Circular Statistics with Bayesian Multilevel Models",
+  "upload_type": "dataset",
+  "description": "<p>Saved posterior draws of the model fits reported in the paper <em>Unwrapping Circular Statistics with Bayesian Multilevel Models</em>: ArviZ InferenceData (netCDF) for Python fits and brmsfit objects (RDS) for R fits, each with a metadata file recording the formula, sampler settings, seed and the SHA-256 of the data table it was fitted to, plus the pinned input tables. SHA256SUMS lists a checksum for every file. The figure scripts of jgraving/unwrap load these fits instead of refitting. The data are in jgraving/unwrap-data.</p>",
+  "creators": [
+    {
+      "name": "Graving, Jacob M.",
+      "affiliation": "Max Planck Institute of Animal Behavior"
+    },
+    {
+      "name": "Sayin, Sercan",
+      "affiliation": "Max Planck Institute of Animal Behavior"
+    },
+    {
+      "name": "Costelloe, Blair R.",
+      "affiliation": "Max Planck Institute of Animal Behavior"
+    },
+    {
+      "name": "Goldshtein, Aya",
+      "affiliation": "Max Planck Institute of Animal Behavior"
+    },
+    {
+      "name": "Foster, James J.",
+      "affiliation": "University of Konstanz"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "keywords": [
+    "circular statistics",
+    "animal movement",
+    "von Mises",
+    "headings"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/jgraving/unwrap",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/jgraving/unwrap-data",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

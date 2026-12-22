@@ -1,14 +1,16 @@
-# unwrap-fits-slim
+# unwrap-fits
 
 Model fit snapshots pinned by [jgraving/unwrap](https://github.com/jgraving/unwrap): the Python (PyMC/Bambi) fits its notebooks and paper figures load instead of refitting, the R (brms/CmdStan) fits its R study notebooks load, and the `fit_cache/data_rows/` input tables.
 
 ## Provenance
 
-These 137 files were copied from [jgraving/unwrap-fits](https://github.com/jgraving/unwrap-fits) at commit
+These 137 files were copied from [jgraving/unwrap-fits-archive](https://github.com/jgraving/unwrap-fits-archive) at commit
 `0022b6bbdedd3397f4c4ad8dcb5c0caf30cc2458`, byte-identical and at the same paths. `SHA256SUMS` lists a checksum
-for each one, and every checksum matches unwrap-fits' own `SHA256SUMS`. Run `sha256sum -c SHA256SUMS` to check them.
+for each one, and every checksum matches the archive's own `SHA256SUMS`. Run `sha256sum -c SHA256SUMS` to check them.
 
-jgraving/unwrap-fits stays as it is. It still holds the fits this repository leaves out, so pins to it keep working:
+The archive is read-only. It was named unwrap-fits until 2026-12-22, when this repository (then unwrap-fits-slim)
+took over the name, so unwrap-fits commits recorded before that date are in the archive. It also holds the fits this
+repository leaves out:
 
 - superseded fits (older zebra model ladders, older bat and zebra versions, superseded thinning refits, screening fits);
 - the R thinning refits (`hac_r_*`), which the R correlated-steps notebook refits on its next run;
@@ -30,17 +32,17 @@ Tracking issues: https://github.com/jgraving/unwrap/issues/549, and https://gith
 
 Zebra: `zebra_masked5m_k3_log_lin_M0..M4` (and the R `_v1` fits) are the models in use. Their group predictors come from the 3 nearest neighbors. Own speed and neighbor distance are standardized on the log scale, own speed enters as a straight line, and neighbor speed is a shifted geometric mean over the 3 nearest neighbors, `exp(mean(log((d + 0.05 m) / dt)))` (jgraving/unwrap#485). `zebra_masked5m_log_lin_M0..M4` are the same five models on the all-neighbor table (`UNWRAP_ZEBRA_NEIGHBOR_K=all`), for the sensitivity analysis. `zebra_masked5m_k3_log_lin_loio_v1` is the R leave-one-zebra-out cache.
 
-Each file is under GitHub's 100 MB limit.
+New snapshots are added here. Each file is under GitHub's 100 MB limit.
 
 ## `fit_cache/hac_*` — refits on thinned steps (serial-dependence appendix)
 
-The trajectory models refitted to every second step of each animal's path: the density–order final fit on both halves, the locust direction-choice bimodal mixture, the bat vMU and the zebra "+ neighbor alignment" model. The five density–order candidates are also refitted to every third step. Each uses the specification, sampler settings and seed of the study's own pinned fit. The thinned tables come from `notebooks/heading_autocorrelation/data.py` in jgraving/unwrap. The locust mixture is the exception: with the study's 1,000 draws per chain it missed the gates on one locust (R-hat 1.030, bulk ESS 158), so it is sampled with 3,000 (R-hat 1.006, ESS 840). The bat snapshot leaves out the per-step `mu`, `kappa` and `p_goal`, which are rebuilt from the stored draws on load.
+The trajectory models refitted to every second step of each animal's path: the density–order final fit on both halves, the locust direction-choice bimodal mixture, the bat vMU and the zebra "+ neighbor alignment" model. The five density–order candidates are also refitted to every third step. Each uses the specification, sampler settings and seed of the study's own pinned fit. The thinned tables come from `notebooks/correlated_steps/data.py` in jgraving/unwrap. The locust mixture is the exception: with the study's 1,000 draws per chain it missed the gates on one locust (R-hat 1.030, bulk ESS 158), so it is sampled with 3,000 (R-hat 1.006, ESS 840). The bat snapshot leaves out the per-step `mu`, `kappa` and `p_goal`, which are rebuilt from the stored draws on load.
 
 `hac_zebra_masked5m_k3_log_lin_M2_every2` is the zebra "+ neighbor alignment" model refitted to every second 5 m step. `hac_zebra_masked2m_k3_log_lin_M2` is the same model fitted to all steps of the zebra table rediscretized at 2 m (predictors standardized within the 2 m table), for the step-length section of the appendix.
 
 ## `fit_cache/beetles_loio_refit_light_without_7.nc` — LOIO exact refit
 
-The beetle light model refitted without beetle 7, whose PSIS LOIO estimate had Pareto k̂ 0.74. It uses the same priors, sampler settings and seed as `beetles_fit` (4 chains × 2,000 draws, seed 42). It had 0 divergences and max R-hat 1.003. Its held-out score and the LOIO tables are in `loio/beetle_light/`, made by `tools/beetle_loio.py` in jgraving/unwrap.
+The beetle light model refitted without beetle 7, whose PSIS LOIO estimate had Pareto k̂ 0.74. It uses the same priors, sampler settings and seed as `beetles_fit` (4 chains × 2,000 draws, seed 42). It had 0 divergences and max R-hat 1.003. Its held-out score and the LOIO tables are in `loio/beetle_light/`, made by `notebooks/beetle_light_pollution/exact_loio.py` in jgraving/unwrap.
 
 ## `fit_cache/bats_vmu_h2_{pooled,null}` — bat treatment codings for LOIO
 
@@ -49,7 +51,7 @@ Two refits of the bat vMU (`bats_vmu_h2`) that differ only in their treatment te
 - `bats_vmu_h2_pooled.nc`: one eye-cover indicator (Eye cover, + Magnet and + Anosmia against Control) in place of the three group contrasts in `mu`, `kappa` and the directed weight.
 - `bats_vmu_h2_null.nc`: no treatment terms.
 
-They use the same priors, sampler settings and seed as `bats_vmu_h2` (4 chains, tune 2000, draws 4000, target_accept 0.9, seed 123). They were fitted with `scratch/bat_loio/fit.py` on the `bat-loio-treatment` branch of jgraving/unwrap. Gates (`*.gate.json`): pooled R-hat 1.006, bulk ESS 1018, tail ESS 1794, 0 divergences; null R-hat 1.004, bulk ESS 1337, tail ESS 2124, 0 divergences.
+They use the same priors, sampler settings and seed as `bats_vmu_h2` (4 chains, tune 2000, draws 4000, target_accept 0.9, seed 123). They were fitted with `notebooks/bat_homing/loio/fit.py` in jgraving/unwrap. Gates (`*.gate.json`): pooled R-hat 1.006, bulk ESS 1018, tail ESS 1794, 0 divergences; null R-hat 1.004, bulk ESS 1337, tail ESS 2124, 0 divergences.
 
 ## How to cite
 
@@ -57,4 +59,4 @@ See [`CITATION.bib`](CITATION.bib). Also cite the study and data deposit of each
 
 ## License
 
-See `LICENSE` (copied from unwrap-fits).
+See `LICENSE` (copied from the archive).
