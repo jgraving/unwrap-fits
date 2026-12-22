@@ -41,6 +41,12 @@ Zebra: `zebra_masked5m_k3_log_lin_M0..M4` (and the R `_v1` fits) are the models 
 
 New snapshots are added here. Each file is under GitHub's 100 MB limit.
 
+## `fit_cache/locust_density_own_direction_*` — locust density–order models with sampled directions
+
+The density–order model with a mean direction sampled for each locust (`own_direction_model(df, rhs)` in `notebooks/locust_marching/models.py` of jgraving/unwrap). Each fit has 4 chains with 2,000 tuning steps and 3,000 draws, sampled with nutpie (low-rank mass matrix, target_accept 0.9, seed 123).
+
+- `locust_density_own_direction_t_order.nc` (order only): **1 divergence** in 12,000 draws, so it misses the study's gate of 0 divergences. It is kept as it is. Every R-hat and ESS passes: max R-hat 1.005, min bulk ESS 945, min tail ESS 2,003.
+
 ## `fit_cache/hac_*` — refits on thinned steps (serial-dependence appendix)
 
 The trajectory models refitted to every second step of each animal's path: the density–order final fit on both halves, the locust direction-choice bimodal mixture, the bat vMU and the zebra "+ neighbor alignment" model. The five density–order candidates are also refitted to every third step. Each uses the specification, sampler settings and seed of the study's own pinned fit. The thinned tables come from `notebooks/correlated_steps/data.py` in jgraving/unwrap. The locust mixture is the exception: with the study's 1,000 draws per chain it missed the gates on one locust (R-hat 1.030, bulk ESS 158), so it is sampled with 3,000 (R-hat 1.006, ESS 840). The bat snapshot leaves out the per-step `mu`, `kappa` and `p_goal`, which are rebuilt from the stored draws on load.
