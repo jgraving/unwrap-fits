@@ -5,6 +5,7 @@
     "chains": 4,
     "draws": 1000,
     "every": 3,
+    "kappa_priors": "slopes Normal(0, 2), interaction Normal(0, 2), between-animal SD HalfNormal(2)",
     "model": "locust_alignment: intercept-only",
     "offset": 0,
     "sampler": "nutpie",
@@ -44,5 +45,5 @@
     "kappa_1|animal_id_sigma",
     "kappa_Intercept"
   ],
-  "sha256": "3921c44906b76d8a885d4b32c439192d538b6fd15ecac4f6ef2a5ebfaaa98f65"
+  "sha256": "95a923d0d5b4b9b1d05489ddd8e9ff52624c762e9d8616eab36bdeafaec40276"
 }

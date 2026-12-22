@@ -5,6 +5,7 @@
     "chains": 4,
     "draws": 1000,
     "every": 3,
+    "kappa_priors": "slopes Normal(0, 2), interaction Normal(0, 2), between-animal SD HalfNormal(2)",
     "model": "locust_alignment: t_density",
     "offset": 0,
     "sampler": "nutpie",
@@ -54,5 +55,5 @@
     "kappa_t_density",
     "t_density"
   ],
-  "sha256": "0aaef50d4d48e141764a0b9f248fbf0db6564aa5dbaa5293cad91adac198a473"
+  "sha256": "4c050838a82a2e25f2f976be35381f0c00fae091fd69ddac5e08b192939d160f"
 }
