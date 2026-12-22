@@ -20,7 +20,7 @@ took over the name, so unwrap-fits commits recorded before that date are in the 
 repository leaves out:
 
 - superseded fits (older zebra model ladders, older bat and zebra versions, superseded thinning refits, screening fits);
-- the R thinning refits (`hac_r_*`), which the R correlated-steps notebook refits on its next run;
+- the R thinning refits (`hac_r_*`) other than the five locust density–order fits on every third step, which the R correlated-steps notebook refits on its next run;
 - the zebra k-nearest-neighbor sweep (`zebra_knn_log_lin_*`). Its results are in unwrap `assets/zebra_knn/`, and `notebooks/zebra_group_escape/knn_sweep.py` refits it;
 - the zebra squared-speed and 0.1 m shift sensitivity fits (`zebra_masked5m_k3_log_lin_Q0..Q2`, `_shift0p1_M2`). Their results are in unwrap `assets/zebra-group/` and `assets/zebra_log/`.
 
@@ -46,6 +46,8 @@ New snapshots are added here. Each file is under GitHub's 100 MB limit.
 The trajectory models refitted to every second step of each animal's path: the density–order final fit on both halves, the locust direction-choice bimodal mixture, the bat vMU and the zebra "+ neighbor alignment" model. The five density–order candidates are also refitted to every third step. Each uses the specification, sampler settings and seed of the study's own pinned fit. The thinned tables come from `notebooks/correlated_steps/data.py` in jgraving/unwrap. The locust mixture is the exception: with the study's 1,000 draws per chain it missed the gates on one locust (R-hat 1.030, bulk ESS 158), so it is sampled with 3,000 (R-hat 1.006, ESS 840). The bat snapshot leaves out the per-step `mu`, `kappa` and `p_goal`, which are rebuilt from the stored draws on load.
 
 `hac_zebra_masked5m_k3_log_lin_M2_every2` is the zebra "+ neighbor alignment" model refitted to every second 5 m step. `hac_zebra_masked2m_k3_log_lin_M2` is the same model fitted to all steps of the zebra table rediscretized at 2 m (predictors standardized within the 2 m table), for the step-length section of the appendix.
+
+`hac_r_locust_density_hier_{intercept,t_density,t_order,t_densitypt_order,t_densityxt_order}_every3.rds` are the R (brms, CmdStan 2.40.0) versions of the five density–order candidates on every third step (8,071 steps, 444 locusts), with the wider priors described above. They have 4 chains, 9,000 iterations with 2,000 warmup, adapt_delta 0.97 and seed 123. All five have 0 divergences, max R-hat at most 1.004 and bulk ESS of at least 3,000.
 
 ## `fit_cache/beetles_loio_refit_light_without_7.nc` — LOIO exact refit
 
