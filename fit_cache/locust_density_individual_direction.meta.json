@@ -1,0 +1,69 @@
+{
+  "data_sha256": "f7f2691511d3a6b034ce0349adbcc14e815d21d9b056b4eb15633e645e47b268",
+  "extra": {
+    "adaptation": "low_rank",
+    "agreement_priors": "HalfNormal(5)",
+    "chains": 4,
+    "draws": 3000,
+    "intercepts": "uncentred",
+    "kappa_priors": "slopes Normal(0, 2), interaction Normal(0, 2), between-animal SD HalfNormal(2)",
+    "model": "locust_density_individual_direction",
+    "sampler": "nutpie",
+    "seed": 123,
+    "target_accept": 0.9,
+    "tune": 2000
+  },
+  "n_posterior_vars": 9,
+  "posterior_shapes": {
+    "1|animal_id": [
+      4,
+      3000,
+      444
+    ],
+    "1|animal_id_kappa": [
+      4,
+      3000
+    ],
+    "1|animal_id_mu": [
+      4,
+      3000
+    ],
+    "kappa_1|animal_id_offset": [
+      4,
+      3000,
+      444
+    ],
+    "kappa_1|animal_id_sigma": [
+      4,
+      3000
+    ],
+    "kappa_Intercept": [
+      4,
+      3000
+    ],
+    "kappa_t_density": [
+      4,
+      3000
+    ],
+    "kappa_t_density:t_order": [
+      4,
+      3000
+    ],
+    "kappa_t_order": [
+      4,
+      3000
+    ]
+  },
+  "posterior_vars": [
+    "1|animal_id",
+    "1|animal_id_kappa",
+    "1|animal_id_mu",
+    "kappa_1|animal_id_offset",
+    "kappa_1|animal_id_sigma",
+    "kappa_Intercept",
+    "kappa_t_density",
+    "kappa_t_density:t_order",
+    "kappa_t_order"
+  ],
+  "sha256": "eb579d4dac82a0f8664d6ab66aa0daea3c5732cebff8843ba81edd4662137a6d"
+}

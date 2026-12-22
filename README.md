@@ -52,6 +52,16 @@ The input tables of the density × order and order fits have the fingerprint `80
 - `locust_density_own_direction_t_densitypt_order.nc` (density + order): passes. 0 divergences, max R-hat 1.007, min bulk ESS 898, min tail ESS 1,709.
 - `locust_density_own_direction_t_density.nc` (density only): passes. 0 divergences, max R-hat 1.004, min bulk ESS 850, min tail ESS 1,800.
 - `locust_density_own_direction_intercept.nc` (intercept only): passes. 0 divergences, max R-hat 1.003, min bulk ESS 822, min tail ESS 1,446.
+- `locust_density_own_direction_t_densityxt_order_integrated.nc` (density × order with the directions integrated out, 1,000 draws): the faster alternative that the notebook checks against the sampled fit. Passes. 0 divergences, max R-hat 1.005, min bulk ESS 1,243, min tail ESS 1,003.
+
+## `fit_cache/locust_density_individual_direction*` — locust density–order models with a mean direction for each locust, in Bambi
+
+`individual_direction_model(df, by_order)` in `notebooks/locust_marching/models.py` of jgraving/unwrap: a plain Bambi formula with no direction intercept, so each group effect is a locust's mean direction itself. The concentration of the headings depends on density × order in both. 4 chains, 2,000 tuning steps, 3,000 draws, seed 123.
+
+- `locust_density_individual_direction`: one agreement between the locusts' mean directions for all stimuli, and an estimated population direction. Passes the gates: 0 divergences, max R-hat 1.004, min bulk ESS 1,202, min tail ESS 1,530. Leave-one-locust-out ELPD −29,041.53.
+- `locust_density_individual_direction_by_order`: one agreement for each order level, with the population direction fixed at 0, the direction of the march. Passes the gates: 0 divergences, max R-hat 1.004, min bulk ESS 1,050, min tail ESS 1,537. ELPD −28,971.94.
+
+The files leave out `kappa_1|animal_id`, which is `kappa_1|animal_id_offset` times `kappa_1|animal_id_sigma`, to stay under 100 MB each.
 
 ## `fit_cache/locust_density_mean_direction` — locust density–order model of one mean direction per locust
 
