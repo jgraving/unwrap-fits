@@ -4,9 +4,16 @@ Model fit snapshots pinned by [jgraving/unwrap](https://github.com/jgraving/unwr
 
 ## Provenance
 
-These 137 files were copied from [jgraving/unwrap-fits-archive](https://github.com/jgraving/unwrap-fits-archive) at commit
+The first 137 files were copied from [jgraving/unwrap-fits-archive](https://github.com/jgraving/unwrap-fits-archive) at commit
 `0022b6bbdedd3397f4c4ad8dcb5c0caf30cc2458`, byte-identical and at the same paths, except the beetle LOIO tables, which were in `loio/beetle_light/`. `SHA256SUMS` lists a checksum
-for each one, and every checksum matches the archive's own `SHA256SUMS`. Run `sha256sum -c SHA256SUMS` to check them.
+for every file here. Run `sha256sum -c SHA256SUMS` to check them.
+
+Added or replaced since:
+
+- the bat vMU fits (`bats_vmu_h2`, `_pooled`, `_null`, `bats_vmu_sd_v1`, `hac_bats_vmu_h2_every2`), refitted with a LogNormal(log 30, 0.5) prior on the between-bat concentration of directions (SD 0.1 before), and their leave-one-bat-out tables in `loio/bat_treatment/`;
+- the locust density–order fits (`locust_density_hier*`, `hac_locust_density_hier_*`), refitted with Normal(0, 2) priors on the concentration slopes and HalfNormal(2) on the between-animal SD. `locust_density_hier` holds the same draws as `locust_density_hier_t_densityxt_order`, with the intercepts on Bambi's uncentred scale. The tuning draws are left out.
+
+The earlier versions of these files are in the archive. Both changes are described in jgraving/unwrap#563.
 
 The archive is read-only. It was named unwrap-fits until 2026-12-22, when this repository (then unwrap-fits-slim)
 took over the name, so unwrap-fits commits recorded before that date are in the archive. It also holds the fits this
