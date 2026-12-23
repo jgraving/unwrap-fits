@@ -1,0 +1,152 @@
+{
+ "harmonic": {
+  "n_steps": 13573,
+  "vm": {
+   "fit": "bats_vm_h2",
+   "gates": {
+    "max_rhat": 1.0087290147039296,
+    "min_ess_bulk": 487.15014725731896,
+    "min_ess_tail": 1061.5981837550357,
+    "divergences": 0,
+    "passed": true
+   },
+   "pareto_k_max": 0.29997286185156624,
+   "pareto_k_n_above_0.7": 0
+  },
+  "vmu": {
+   "fit": "bats_vmu_h2",
+   "gates": {
+    "max_rhat": 1.0023468123131671,
+    "min_ess_bulk": 2256.390668734221,
+    "min_ess_tail": 1547.5485220660626,
+    "divergences": 0,
+    "passed": true
+   },
+   "pareto_k_max": 0.4481753594213677,
+   "pareto_k_n_above_0.7": 0
+  },
+  "direction_shift_deg": {
+   "eye cover": {
+    "mean": 7.708666515523535,
+    "hdi90": [
+     -4.63057965038205,
+     21.327975490427235
+    ]
+   },
+   "+ magnet": {
+    "mean": -11.563145905614231,
+    "hdi90": [
+     -24.591032108428323,
+     1.4699732370671779
+    ]
+   },
+   "+ anosmia": {
+    "mean": -5.212694434163167,
+    "hdi90": [
+     -19.960308842655728,
+     10.164692027384659
+    ]
+   }
+  }
+ },
+ "smoothed_distance": {
+  "n_steps": 13579,
+  "vm": {
+   "fit": "bats_vm_sd_v1",
+   "gates": {
+    "max_rhat": 1.0093710935909759,
+    "min_ess_bulk": 646.6992340414141,
+    "min_ess_tail": 1108.061800047713,
+    "divergences": 0,
+    "passed": true
+   },
+   "pareto_k_max": 0.2897467967357186,
+   "pareto_k_n_above_0.7": 0
+  },
+  "vmu": {
+   "fit": "bats_vmu_sd_v1",
+   "gates": {
+    "max_rhat": 1.0048106015874692,
+    "min_ess_bulk": 1240.4821994949275,
+    "min_ess_tail": 1008.4715471075976,
+    "divergences": 0,
+    "passed": true
+   },
+   "pareto_k_max": 0.37159731880762714,
+   "pareto_k_n_above_0.7": 0
+  },
+  "direction_shift_deg": {
+   "eye cover": {
+    "mean": 12.496161373790258,
+    "hdi90": [
+     0.13701452508794,
+     25.044119506451523
+    ]
+   },
+   "+ magnet": {
+    "mean": -8.96790473789007,
+    "hdi90": [
+     -21.35202320772669,
+     2.9737169767153713
+    ]
+   },
+   "+ anosmia": {
+    "mean": 1.4100364553279066,
+    "hdi90": [
+     -14.326543333175234,
+     15.143642892155205
+    ]
+   }
+  }
+ },
+ "average_direction": {
+  "n_steps": 13579,
+  "vm": {
+   "fit": "bats_vm_ad_v1",
+   "gates": {
+    "max_rhat": 1.0088815470924366,
+    "min_ess_bulk": 806.5063451698818,
+    "min_ess_tail": 1341.13819145706,
+    "divergences": 0,
+    "passed": true
+   },
+   "pareto_k_max": 0.3512738059635526,
+   "pareto_k_n_above_0.7": 0
+  },
+  "vmu": {
+   "fit": "bats_vmu_ad_v1",
+   "gates": {
+    "max_rhat": 1.0033806572105488,
+    "min_ess_bulk": 2402.690605923063,
+    "min_ess_tail": 1618.1734819891462,
+    "divergences": 0,
+    "passed": true
+   },
+   "pareto_k_max": 0.41667533324403766,
+   "pareto_k_n_above_0.7": 0
+  },
+  "direction_shift_deg": {
+   "eye cover": {
+    "mean": 8.660390155742105,
+    "hdi90": [
+     -3.6082576743183363,
+     21.88173454629439
+    ]
+   },
+   "+ magnet": {
+    "mean": -11.961842421193452,
+    "hdi90": [
+     -24.665045790805884,
+     1.4446285285866018
+    ]
+   },
+   "+ anosmia": {
+    "mean": -3.9210664135389277,
+    "hdi90": [
+     -19.343585399786686,
+     11.379204401161289
+    ]
+   }
+  }
+ }
+}
