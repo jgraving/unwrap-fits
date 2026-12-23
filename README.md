@@ -41,6 +41,15 @@ Zebra: `zebra_masked5m_k3_log_lin_M0..M4` (and the R `_v1` fits) are the models 
 
 New snapshots are added here. Each file is under GitHub's 100 MB limit.
 
+## Branch `locust-log-kappa`: log link on κ in the locust models
+
+On this branch the full locust density–order models (`locust_density_own_direction_*`), their thinned refits (`hac_locust_density_own_direction_*_integrated_every*`) and the two Bambi models (`locust_density_individual_direction*`) are refitted with a log link on κ, the concentration of a locust's headings, and softplus on κ_μ, the agreement between locusts. Priors on the log scale: intercept Normal(log 2, 0.5), slopes and interaction Normal(0, 1), between-locust SD HalfNormal(1). The files keep their names, so the softplus versions are in the history at bb98cb27. The numbers in the sections below that come from a refit are given here:
+
+| Fit | Divergences | Max R-hat | Min bulk ESS | Min tail ESS | Gate |
+| --- | --- | --- | --- | --- | --- |
+| `locust_density_own_direction_t_densityxt_order_integrated` | 0 | 1.0059 | 1,421 | 1,691 | passed |
+<!-- rows -->
+
 ## `fit_cache/locust_density_own_direction_*` — locust density–order models with sampled directions
 
 The density–order model with a mean direction sampled for each locust (`own_direction_model(df, rhs)` in `notebooks/locust_marching/models.py` of jgraving/unwrap). Each fit has 4 chains with 2,000 tuning steps and 3,000 draws, sampled with nutpie (low-rank mass matrix, target_accept 0.9, seed 123).
