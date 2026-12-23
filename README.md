@@ -11,6 +11,7 @@ for every file here. Run `sha256sum -c SHA256SUMS` to check them.
 Added or replaced since:
 
 - the bat vMU fits (`bats_vmu_h2`, `_pooled`, `_null`, `bats_vmu_sd_v1`, `hac_bats_vmu_h2_every2`), refitted with a LogNormal(log 30, 0.5) prior on the between-bat concentration of directions (SD 0.1 before), and their leave-one-bat-out tables in `loio/bat_treatment/`;
+- the R bat vMU fit `bats_fit_mix_h2.rds`, refitted with the same LogNormal(log 30, 0.5) prior: 4 chains of 2,000 draws, tune 2,000, seed 123, no divergences, R-hat of at most 1.006 and bulk ESS of at least 703;
 - the locust density–order fits (`locust_density_hier*`, `hac_locust_density_hier_*`), refitted with Normal(0, 2) priors on the concentration slopes and HalfNormal(2) on the between-animal SD. `locust_density_hier` holds the same draws as `locust_density_hier_t_densityxt_order`, with the intercepts on Bambi's uncentred scale. The tuning draws are left out.
 
 The earlier versions of these files are in the archive. Both changes are described in jgraving/unwrap#563.
