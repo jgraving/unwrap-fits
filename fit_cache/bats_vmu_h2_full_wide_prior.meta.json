@@ -1,0 +1,95 @@
+{
+  "data_sha256": "cab4c6dcea063dd04e42049ea5d068fba7f546c7a05432367b3fed0d1d29f882",
+  "extra": {
+    "model": "vmu_mixture_full",
+    "mu_tag_kappa_prior": "LogNormal(log 10, 1)",
+    "mu_tag_kappa_by_treatment": false,
+    "seed": 123,
+    "chains": 4,
+    "tune": 2000,
+    "draws": 4000,
+    "target_accept": 0.9,
+    "stripped": [
+      "log_likelihood",
+      "mu",
+      "kappa",
+      "p_goal",
+      "sample_stats"
+    ],
+    "code": "jgraving/unwrap bf475d9a, notebooks/bat_homing/loio/fit.py",
+    "pymc": "6.5.1",
+    "nutpie": "0.16.11"
+  },
+  "n_posterior_vars": 12,
+  "posterior_shapes": {
+    "beta_treat": [
+      4,
+      4000,
+      3
+    ],
+    "eta_kappa0": [
+      4,
+      4000
+    ],
+    "eta_kappa_tag": [
+      4,
+      4000,
+      67
+    ],
+    "kappa_treat": [
+      4,
+      4000,
+      3
+    ],
+    "logit_p0": [
+      4,
+      4000
+    ],
+    "logit_p_tag": [
+      4,
+      4000,
+      67
+    ],
+    "mu0": [
+      4,
+      4000
+    ],
+    "mu_tag": [
+      4,
+      4000,
+      67
+    ],
+    "mu_tag_kappa": [
+      4,
+      4000
+    ],
+    "mu_treat": [
+      4,
+      4000,
+      3
+    ],
+    "sigma_kappa_tag": [
+      4,
+      4000
+    ],
+    "sigma_p_tag": [
+      4,
+      4000
+    ]
+  },
+  "posterior_vars": [
+    "beta_treat",
+    "eta_kappa0",
+    "eta_kappa_tag",
+    "kappa_treat",
+    "logit_p0",
+    "logit_p_tag",
+    "mu0",
+    "mu_tag",
+    "mu_tag_kappa",
+    "mu_treat",
+    "sigma_kappa_tag",
+    "sigma_p_tag"
+  ],
+  "sha256": "2e2f67eb68aedec8951fc709f4ed73734d17baadea9b48187c340f4db041cd5f"
+}

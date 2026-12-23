@@ -1,0 +1,22 @@
+{
+ "max_rhat": 1.0019700965122165,
+ "min_ess_bulk": 2810.0134541449297,
+ "min_ess_tail": 1775.3121194396074,
+ "divergences": 0,
+ "worst_rhat_param": "eta_kappa_tag[50]",
+ "worst_ess_param": "mu0",
+ "seconds": 2316,
+ "mu_tag_kappa_prior": [
+  10.0,
+  1.0
+ ],
+ "mu_tag_kappa": {
+  "mu_tag_kappa": {
+   "mean": 5.225216554789849,
+   "sd": 0.8602170306177329,
+   "hdi_3%": 3.6982752793668805,
+   "hdi_97%": 6.867784356315478
+  }
+ },
+ "ok": true
+}

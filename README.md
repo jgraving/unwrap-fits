@@ -64,6 +64,19 @@ Two refits of the bat vMU (`bats_vmu_h2`) that differ only in their treatment te
 
 They use the same priors, sampler settings and seed as `bats_vmu_h2` (4 chains, tune 2000, draws 4000, target_accept 0.9, seed 123). They were fitted with `notebooks/bat_homing/loio/fit.py` in jgraving/unwrap. Gates (`*.gate.json`): pooled R-hat 1.005, bulk ESS 964, tail ESS 1628, 0 divergences; null R-hat 1.004, bulk ESS 1065, tail ESS 1917, 0 divergences. The between-bat concentration of directions has a LogNormal(log 30, 0.5) prior.
 
+## `fit_cache/bats_vmu_h2_{agreement,agreement_wide_prior,full_wide_prior}` — test of a between-bat agreement for each treatment
+
+A test, not used in the study. `bats_vmu_h2` has one between-bat concentration of directions (`mu_tag_kappa`) for all treatments; the `agreement` fits have one for each treatment. Each was fitted with two priors on it. The fourth fit of the test is the published `bats_vmu_h2` itself.
+
+| Fit | `mu_tag_kappa` | Prior | Max R-hat | Min bulk ESS | Min tail ESS | Divergences |
+| --- | --- | --- | --- | --- | --- | --- |
+| `bats_vmu_h2` | shared | LogNormal(log 30, 0.5) | 1.0023 | 2,256 | 1,548 | 0 |
+| `bats_vmu_h2_agreement` | by treatment | LogNormal(log 30, 0.5) | 1.0057 | 1,765 | 2,707 | 0 |
+| `bats_vmu_h2_full_wide_prior` | shared | LogNormal(log 10, 1) | 1.0020 | 2,810 | 1,775 | 0 |
+| `bats_vmu_h2_agreement_wide_prior` | by treatment | LogNormal(log 10, 1) | 1.0017 | 2,653 | 1,889 | 0 |
+
+All use 4 chains, 2,000 tuning steps, 4,000 draws, target_accept 0.9 and seed 123, and were fitted with `notebooks/bat_homing/loio/fit.py` on the `bat-agreement-by-treatment` branch of jgraving/unwrap. The `.nc` files hold the posterior draws of the parameters without groups, like the `pooled` and `null` fits. The scores and the summary are in `assets/bat_agreement_by_treatment/` on that branch.
+
 ## How to cite
 
 See [`CITATION.bib`](CITATION.bib). Also cite the study and data deposit of each dataset a fit uses (<https://circularstats.org/unwrap/datasets/>).
