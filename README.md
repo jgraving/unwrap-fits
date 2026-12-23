@@ -48,6 +48,10 @@ On this branch the full locust density–order models (`locust_density_own_direc
 | Fit | Divergences | Max R-hat | Min bulk ESS | Min tail ESS | Gate |
 | --- | --- | --- | --- | --- | --- |
 | `locust_density_own_direction_t_densityxt_order_integrated` | 0 | 1.0059 | 1,421 | 1,691 | passed |
+| `locust_density_own_direction_t_density` | 1 | 1.0034 | 1,239 | 2,974 | **not passed** |
+| `locust_density_own_direction_t_densitypt_order` | 0 | 1.0059 | 1,069 | 2,460 | passed |
+| `locust_density_own_direction_t_densityxt_order` | 0 | 1.0076 | 1,353 | 2,694 | passed |
+| `locust_density_own_direction_t_order` | 0 | 1.0027 | 1,780 | 3,323 | passed |
 <!-- rows -->
 
 ## `fit_cache/locust_density_own_direction_*` — locust density–order models with sampled directions
