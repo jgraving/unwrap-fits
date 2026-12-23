@@ -6,7 +6,7 @@
     "chains": 4,
     "draws": 3000,
     "intercepts": "centred",
-    "kappa_priors": "slopes Normal(0, 2), interaction Normal(0, 2), between-animal SD HalfNormal(2)",
+    "kappa_priors": "log link, intercept Normal(log(2), 0.5), slopes and interaction Normal(0, 1), between-animal SD HalfNormal(1)",
     "model": "locust_density_own_direction_intercept",
     "sampler": "nutpie",
     "seed": 123,
@@ -50,5 +50,5 @@
     "sigma",
     "z"
   ],
-  "sha256": "e62408488bb9435d2f4ddf8575760fd321a1719c37291b3a09a4da2d2ae65c3a"
+  "sha256": "f3e3cb60b084743b28dbfb0facfef517ffb9a97e0b5e35d8a279a444de07b5ae"
 }

@@ -7,7 +7,7 @@
     "directions": "integrated",
     "draws": 1000,
     "every": 3,
-    "kappa_priors": "slopes Normal(0, 2), interaction Normal(0, 2), between-animal SD HalfNormal(2)",
+    "kappa_priors": "log link, intercept Normal(log(2), 0.5), slopes and interaction Normal(0, 1), between-animal SD HalfNormal(1)",
     "model": "locust_marching: t_density * t_order",
     "offset": 0,
     "sampler": "nutpie",
@@ -58,5 +58,5 @@
     "sigma",
     "z"
   ],
-  "sha256": "13cfe30d5bb7c92b04f83322c02f22b874464411dcdd4127b5b4f142e1f94e26"
+  "sha256": "f94c432ba5b1b330a74a9f8b536ce09995f765a95fa26a41302e6519c1570df3"
 }

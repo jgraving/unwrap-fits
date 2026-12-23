@@ -43,7 +43,7 @@ New snapshots are added here. Each file is under GitHub's 100 MB limit.
 
 ## Branch `locust-log-kappa`: log link on κ in the locust models
 
-On this branch the full locust density–order models (`locust_density_own_direction_*`), their thinned refits (`hac_locust_density_own_direction_*_integrated_every*`) and the two Bambi models (`locust_density_individual_direction*`) are refitted with a log link on κ, the concentration of a locust's headings, and softplus on κ_μ, the agreement between locusts. Priors on the log scale: intercept Normal(log 2, 0.5), slopes and interaction Normal(0, 1), between-locust SD HalfNormal(1). The files keep their names, so the softplus versions are in the history at bb98cb27. The numbers in the sections below that come from a refit are given here:
+On this branch the full locust density–order models (`locust_density_own_direction_*`), their thinned refits (`hac_locust_density_own_direction_*_integrated_every*`) and the two Bambi models (`locust_density_individual_direction*`) are refitted with a log link on κ, the concentration of a locust's headings, and softplus on κ_μ, the agreement between locusts. Priors on the log scale: intercept Normal(log 2, 0.5), slopes and interaction Normal(0, 1), between-locust SD HalfNormal(1). The files keep their names, so the softplus versions are in the history at bb98cb27. Gate results of the refits are in this table. The gate results and scores in the sections below are those of the softplus fits:
 
 | Fit | Divergences | Max R-hat | Min bulk ESS | Min tail ESS | Gate |
 | --- | --- | --- | --- | --- | --- |
@@ -52,6 +52,16 @@ On this branch the full locust density–order models (`locust_density_own_direc
 | `locust_density_own_direction_t_densitypt_order` | 0 | 1.0059 | 1,069 | 2,460 | passed |
 | `locust_density_own_direction_t_densityxt_order` | 0 | 1.0076 | 1,353 | 2,694 | passed |
 | `locust_density_own_direction_t_order` | 0 | 1.0027 | 1,780 | 3,323 | passed |
+| `locust_density_own_direction_intercept` | 1 | 1.0028 | 1,009 | 2,453 | **not passed** |
+| `hac_locust_density_own_direction_t_densitypt_order_integrated_every3` | 0 | 1.0057 | 1,666 | 1,826 | passed |
+| `hac_locust_density_own_direction_t_densityxt_order_integrated_every2` | 0 | 1.0062 | 1,541 | 1,912 | passed |
+| `hac_locust_density_own_direction_t_densityxt_order_integrated_every2_other` | 0 | 1.0056 | 1,445 | 1,539 | passed |
+| `hac_locust_density_own_direction_t_densityxt_order_integrated_every3` | 0 | 1.0070 | 1,445 | 2,108 | passed |
+| `hac_locust_density_own_direction_t_order_integrated_every3` | | | | | still the softplus fit, refit to come |
+| `hac_locust_density_own_direction_t_density_integrated_every3` | | | | | still the softplus fit, refit to come |
+| `hac_locust_density_own_direction_intercept_integrated_every3` | | | | | still the softplus fit, refit to come |
+| `locust_density_individual_direction` | | | | | still the softplus fit, refit to come |
+| `locust_density_individual_direction_by_order` | | | | | still the softplus fit, refit to come |
 <!-- rows -->
 
 ## `fit_cache/locust_density_own_direction_*` — locust density–order models with sampled directions
