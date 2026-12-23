@@ -1,0 +1,50 @@
+{
+  "data_sha256": "e041a01c61c8b45c04ee839af7e63ae62beb82edcafe02f252b03c54ff51fe7d",
+  "extra": {
+    "adaptation": "low_rank",
+    "agreement_priors": "intercept Normal(inverse_softplus(2), 1), slopes and interaction Normal(0, 2)",
+    "chains": 4,
+    "directions": "integrated",
+    "draws": 1000,
+    "every": 3,
+    "kappa_priors": "log link, intercept Normal(log(2), 0.5), slopes and interaction Normal(0, 1), between-animal SD HalfNormal(1)",
+    "model": "locust_marching: intercept-only",
+    "offset": 0,
+    "sampler": "nutpie",
+    "seed": 123,
+    "target_accept": 0.9,
+    "tune": 2000
+  },
+  "n_posterior_vars": 5,
+  "posterior_shapes": {
+    "kappa_intercept": [
+      4,
+      1000
+    ],
+    "kmu_intercept": [
+      4,
+      1000
+    ],
+    "mu": [
+      4,
+      1000
+    ],
+    "sigma": [
+      4,
+      1000
+    ],
+    "z": [
+      4,
+      1000,
+      444
+    ]
+  },
+  "posterior_vars": [
+    "kappa_intercept",
+    "kmu_intercept",
+    "mu",
+    "sigma",
+    "z"
+  ],
+  "sha256": "8d63347267ac6b2670cdcb43bf0691947e0a13e06decf1a18ed704bf14dbb7d0"
+}
