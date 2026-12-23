@@ -18,7 +18,10 @@ This branch adds the R fits of the full locust model, with a mean direction for 
 - `fit_cache/locust_d_own_direction_log_kappa_{Density_x_Order,Density_Order,Order,Density,Intercept_only}.rds`: the study's model, with a log link on κ and softplus on κ_μ, 4 chains of 4,000 draws. All five pass the sampling checks (R-hat ≤ 1.003, bulk ESS ≥ 1,767, tail ESS ≥ 3,436, no divergences), and density × order matches the Python fit.
 - `fit_cache/locust_d_own_direction_{Density_x_Order,Density_Order,Order}.rds`: earlier fits with softplus on both, 2,000 draws per chain. They pass the sampling checks and match the Python fits with these links.
 - `fit_cache/failed/locust_d_own_direction_{Density,Intercept_only}.rds`: the same settings, but **they fail the sampling checks** (R-hat 1.0104 and bulk ESS 387; R-hat 1.0102). Do not use them.
+- `fit_cache/locust_d_mean_direction.rds`: the simplest model, one mean direction per locust, fitted in brms with a softplus link (R-hat 1.002, bulk ESS 3,580, tail ESS 4,740, no divergences).
+- `fit_cache/hac_r_locust_density_own_direction_*.rds`: the log κ / softplus κ_μ model refitted to thinned steps for the correlated-steps notebook. `every2` and `every2_other` are density × order on the two halves of the steps, and `*_every3` are the five predictor sets on every third step. 4 chains of 4,000 draws. All seven pass the sampling checks (R-hat ≤ 1.003, bulk ESS ≥ 5,152, no divergences).
 - `loio/locust_own_direction_r/`: leave-one-individual-out (LOIO) scores and mean direction of each locust, for the five softplus fits.
+- `loio/locust_own_direction_log_kappa_r/`: the same tables for the five log κ / softplus κ_μ fits.
 
 The earlier versions of these files are in the archive. Both changes are described in jgraving/unwrap#563.
 
