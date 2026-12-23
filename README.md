@@ -174,6 +174,10 @@ The beetle light model refitted without beetle 7, whose PSIS LOIO estimate had P
 
 Each beetle's leave-one-individual-out ELPD and Pareto k̂ (PSIS) under the four beetle models, for the comparison panel of the beetle figure. Written by `notebooks/beetle_light_pollution/fit.py --loio` in jgraving/unwrap. In the archive, and in this repository before they moved, they are `loio/beetle_light/loio_{light,pooled,additive,baseline}.csv`.
 
+## `fit_cache/bats_{vm,vmu}_ad_v1` — bat fits on the average direction to the lake
+
+The bat von Mises and vMU models with the lake's direction taken as the average direction to the whole lake (the circular mean of the directions to a 20 m grid of points inside it), a sensitivity analysis next to the harmonic field (`bats_vm_h2`, `bats_vmu_h2`) and the smoothed distance (`bats_vm_sd_v1`, `bats_vmu_sd_v1`). Same priors, sampler settings and seed as the harmonic fits, 13,579 steps. vM: 0 divergences, R-hat 1.009, bulk ESS 807. vMU: 0 divergences, R-hat 1.003, bulk ESS 2,403, tail ESS 1,618. They were fitted with `notebooks/bat_homing/fit.py --field average_direction --model vm vmu` in jgraving/unwrap and are compared in `notebooks/bat_homing/checks/lake_reference.py` (jgraving/unwrap#592).
+
 ## `fit_cache/bats_vmu_h2_{pooled,null}` — bat treatment codings for LOIO
 
 Two refits of the bat vMU (`bats_vmu_h2`) that differ only in their treatment terms, for the LOIO comparison of treatment codings:
