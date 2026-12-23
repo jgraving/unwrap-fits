@@ -15,7 +15,7 @@ Added or replaced since:
 
 This branch adds the R fits of the full locust model, with a mean direction for each locust (Stan, jgraving/unwrap#577):
 
-- `fit_cache/locust_d_own_direction_log_kappa_{Density_x_Order,Density_Order,Order,Density,Intercept_only}.rds`: the study's model, with a log link on κ and softplus on κ_μ, 4 chains of 4,000 draws. All five pass the sampling checks (R-hat ≤ 1.003, bulk and tail ESS ≥ 2,100, no divergences), and density × order matches the Python fit.
+- `fit_cache/locust_d_own_direction_log_kappa_{Density_x_Order,Density_Order,Order,Density,Intercept_only}.rds`: the study's model, with a log link on κ and softplus on κ_μ, 4 chains of 4,000 draws. All five pass the sampling checks (R-hat ≤ 1.003, bulk ESS ≥ 1,767, tail ESS ≥ 3,436, no divergences), and density × order matches the Python fit.
 - `fit_cache/locust_d_own_direction_{Density_x_Order,Density_Order,Order}.rds`: earlier fits with softplus on both, 2,000 draws per chain. They pass the sampling checks and match the Python fits with these links.
 - `fit_cache/failed/locust_d_own_direction_{Density,Intercept_only}.rds`: the same settings, but **they fail the sampling checks** (R-hat 1.0104 and bulk ESS 387; R-hat 1.0102). Do not use them.
 - `loio/locust_own_direction_r/`: leave-one-individual-out (LOIO) scores and mean direction of each locust, for the five softplus fits.
