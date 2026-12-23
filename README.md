@@ -50,9 +50,9 @@ Zebra: `zebra_masked5m_k3_log_lin_M0..M4` (and the R `_v1` fits) are the models 
 
 New snapshots are added here. Each file is under GitHub's 100 MB limit.
 
-## Branch `locust-log-kappa`: log link on κ in the locust models
+## Locust density–order models with a mean direction for each locust
 
-On this branch the full locust density–order models (`locust_density_own_direction_*`), their thinned refits (`hac_locust_density_own_direction_*_integrated_every*`) and the two Bambi models (`locust_density_individual_direction*`) are refitted with a log link on κ, the concentration of a locust's headings, and softplus on κ_μ, the agreement between locusts. Priors on the log scale: intercept Normal(log 2, 0.5), slopes and interaction Normal(0, 1), between-locust SD HalfNormal(1). The files keep their names, so the softplus versions are in the history at bb98cb27. `hac_locust_density_own_direction_t_densityxt_order_every2` (sampled directions, every second step) was not refitted and still has the softplus link. `locust_density_mean_direction` is unchanged. Gate results of the refits:
+jgraving/unwrap reports the fits with the locusts' mean directions integrated out (`*_integrated`) and uses the sampled ones as a check. The full locust density–order models (`locust_density_own_direction_*`), their thinned refits (`hac_locust_density_own_direction_*_integrated_every*`) and the two Bambi models (`locust_density_individual_direction*`) have a log link on κ, the concentration of a locust's headings, and softplus on κ_μ, the agreement between locusts. Priors on the log scale: intercept Normal(log 2, 0.5), slopes and interaction Normal(0, 1), between-locust SD HalfNormal(1). The files keep their names, so the softplus versions are in the history at bb98cb27. `hac_locust_density_own_direction_t_densityxt_order_every2` (sampled directions, every second step) was not refitted and still has the softplus link. `locust_density_mean_direction` is unchanged. Gate results:
 
 | Fit | Divergences | Max R-hat | Min bulk ESS | Min tail ESS | Gate |
 | --- | --- | --- | --- | --- | --- |
@@ -91,6 +91,10 @@ One table per fit with each of the 444 locusts' ELPD (`elpd_i`) and Pareto k, wr
 | `locust_density_individual_direction` | −28,963.74 | −79.83 | 12.34 | 0.23 |
 | `locust_density_individual_direction_by_order` | −28,891.94 | −8.03 | 6.00 | 0.44 |
 | `locust_density_own_direction_t_densityxt_order_integrated` | −28,884.09 | −0.18 | 0.11 | 0.32 |
+| `locust_density_own_direction_t_densitypt_order_integrated` | −28,893.57 | −9.66 | 5.08 | 0.26 |
+| `locust_density_own_direction_t_order_integrated` | −28,901.63 | −17.72 | 7.85 | 0.20 |
+| `locust_density_own_direction_t_density_integrated` | −29,049.96 | −166.05 | 17.79 | 0.23 |
+| `locust_density_own_direction_intercept_integrated` | −29,058.40 | −174.49 | 18.27 | 0.15 |
 
 Every third step:
 
@@ -123,8 +127,8 @@ The density–order model with a mean direction sampled for each locust (`own_di
 - `locust_density_own_direction_t_densitypt_order.nc` (density + order)
 - `locust_density_own_direction_t_density.nc` (density only)
 - `locust_density_own_direction_intercept.nc` (intercept only)
-- `locust_density_own_direction_t_densityxt_order_integrated.nc` (density × order with the directions integrated out, 1,000 draws): the faster alternative that the notebook checks against the sampled fit.
-- `locust_density_own_direction_{t_densitypt_order,t_order,t_density,intercept}_integrated.nc`: the other four predictor sets with the directions integrated out, with the same settings. `notebooks/locust_marching/compare_integrated.py` in jgraving/unwrap (branch `locust-integrated-fits`) compares all five with the sampled fits.
+- `locust_density_own_direction_t_densityxt_order_integrated.nc` (density × order with the directions integrated out, 1,000 draws): the reported density × order fit.
+- `locust_density_own_direction_{t_densitypt_order,t_order,t_density,intercept}_integrated.nc`: the other four predictor sets with the directions integrated out, with the same settings, also reported. `notebooks/locust_marching/compare_integrated.py` in jgraving/unwrap compares all five with the sampled fits.
 
 ## `fit_cache/locust_density_individual_direction*` — locust density–order models with a mean direction for each locust, in Bambi
 
