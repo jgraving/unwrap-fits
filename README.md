@@ -17,12 +17,14 @@ The earlier versions of these files are in the archive. Both changes are describ
 
 Also added: the zebra fits whose names contain `_spread`, with neighbor alignment as the angular spread of the neighbors' headings (see the Zebra paragraph below), and the rows of their four tables in `fit_cache/data_rows/`. The fits they follow, without `_spread`, are unchanged.
 
+Also added: the R fits of the locust density–order models with a mean direction for each locust, and the R refits on thinned steps (see the `hac_*` section below), from jgraving/unwrap#577.
+
 The archive is read-only. It was named unwrap-fits until 2026-12-22, when this repository (then unwrap-fits-slim)
 took over the name, so unwrap-fits commits recorded before that date are in the archive. It also holds the fits this
 repository leaves out:
 
 - superseded fits (older zebra model ladders, older bat and zebra versions, superseded thinning refits, screening fits);
-- the R thinning refits (`hac_r_*`), which the R correlated-steps notebook refits on its next run (the zebra one with angular spread, `hac_r_zebra_masked5m_k3_log_lin_spread_M2_every2`, is here);
+- superseded R thinning refits (`hac_r_*`). The ones that the R correlated-steps notebook loads are here;
 - the zebra k-nearest-neighbor sweep (`zebra_knn_log_lin_*`). Its results are in unwrap `assets/zebra_knn/`, and `notebooks/zebra_group_escape/knn_sweep.py` refits it;
 - the zebra squared-speed and 0.1 m shift sensitivity fits (`zebra_masked5m_k3_log_lin_Q0..Q2`, `_shift0p1_M2`). Their results are in unwrap `assets/zebra-group/` and `assets/zebra_log/`.
 
@@ -52,6 +54,21 @@ New snapshots are added here. Each file is under GitHub's 100 MB limit.
 The trajectory models refitted to every second step of each animal's path: the density–order final fit on both halves, the locust direction-choice bimodal mixture, the bat vMU and the zebra "+ neighbor alignment" model. The five density–order candidates are also refitted to every third step. Each uses the specification, sampler settings and seed of the study's own pinned fit. The thinned tables come from `notebooks/correlated_steps/data.py` in jgraving/unwrap. The locust mixture is the exception: with the study's 1,000 draws per chain it missed the gates on one locust (R-hat 1.030, bulk ESS 158), so it is sampled with 3,000 (R-hat 1.006, ESS 840). The bat snapshot leaves out the per-step `mu`, `kappa` and `p_goal`, which are rebuilt from the stored draws on load.
 
 `hac_zebra_masked5m_k3_log_lin_M2_every2` is the zebra "+ neighbor alignment" model refitted to every second 5 m step. `hac_zebra_masked2m_k3_log_lin_M2` is the same model fitted to all steps of the zebra table rediscretized at 2 m (predictors standardized within the 2 m table), for the step-length section of the appendix. `hac_zebra_masked5m_k3_log_lin_spread_M2_every2` and `hac_zebra_masked2m_k3_log_lin_spread_M2` are the same two refits with neighbor alignment as the angular spread.
+
+### R refits (`hac_r_*`)
+
+The R correlated-steps notebook loads these. All have 4 chains, no divergences and R-hat of at most 1.01.
+
+- `hac_r_locust_density_own_direction_every2` and `_every2_other`: the R locust density × order model (next section) on each half of the steps. `hac_r_locust_density_own_direction_*_every3`: its five predictor sets on every third step. 4,000 draws per chain, max R-hat 1.003, bulk ESS of at least 5,152.
+- `hac_r_locust_direction_bimodal_every2`: the locust direction-choice mixture on every second step, copied from the archive. 4,000 draws per chain, max R-hat 1.002, bulk ESS of at least 1,388 on the sorted quantities.
+- `hac_r_bats_vmu_h2_every2`: the bat vMU on every second step, with the LogNormal(log 30, 0.5) prior on the between-bat concentration of directions. 2,000 draws per chain, max R-hat 1.007, bulk ESS of at least 748.
+- `hac_r_zebra_masked5m_k3_log_lin_spread_M2_every2`: see the Zebra paragraph above.
+
+## `fit_cache/locust_d_*` — R fits of the locust density–order models
+
+- `locust_d_own_direction_log_kappa_{Density_x_Order,Density_Order,Order,Density,Intercept_only}.rds`: the full model with five predictor sets, fitted in Stan with `notebooks_r/locust_marching/own_direction.stan` in jgraving/unwrap. Each locust has its own mean direction, which is integrated out and then drawn. κ has a log link and κ_μ a softplus link. 4 chains of 4,000 draws, tune 2,000, adapt_delta 0.95, seed 123. No divergences, max R-hat 1.003, bulk ESS of at least 1,767 and tail ESS of at least 3,436. They match the Python fits.
+- `locust_d_mean_direction.rds`: the simplest model, one mean direction per locust, fitted in brms. No divergences, R-hat 1.002, bulk ESS 3,580, tail ESS 4,740.
+- `locust_d_final.rds` and `locust_d_hier_*.rds`: an earlier model in which locusts under one stimulus share a mean direction.
 
 ## `fit_cache/beetles_loio_refit_light_without_7.nc` — LOIO exact refit
 
