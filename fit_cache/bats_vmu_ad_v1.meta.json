@@ -1,0 +1,90 @@
+{
+  "data_sha256": "75fa06e0a40b9e07c108c334600e6fa06b52a397d3c8772f34c87e6d2483d144",
+  "extra": {
+    "draws": 4000,
+    "log_likelihood": true,
+    "model": "vmu_mixture_full",
+    "mu_tag_kappa_prior": "LogNormal(log 30, 0.5)",
+    "seed": 123,
+    "stripped": [
+      "log_likelihood",
+      "mu",
+      "kappa",
+      "p_goal"
+    ],
+    "target_accept": 0.9,
+    "tune": 2000
+  },
+  "n_posterior_vars": 12,
+  "posterior_shapes": {
+    "beta_treat": [
+      4,
+      4000,
+      3
+    ],
+    "eta_kappa0": [
+      4,
+      4000
+    ],
+    "eta_kappa_tag": [
+      4,
+      4000,
+      67
+    ],
+    "kappa_treat": [
+      4,
+      4000,
+      3
+    ],
+    "logit_p0": [
+      4,
+      4000
+    ],
+    "logit_p_tag": [
+      4,
+      4000,
+      67
+    ],
+    "mu0": [
+      4,
+      4000
+    ],
+    "mu_tag": [
+      4,
+      4000,
+      67
+    ],
+    "mu_tag_kappa": [
+      4,
+      4000
+    ],
+    "mu_treat": [
+      4,
+      4000,
+      3
+    ],
+    "sigma_kappa_tag": [
+      4,
+      4000
+    ],
+    "sigma_p_tag": [
+      4,
+      4000
+    ]
+  },
+  "posterior_vars": [
+    "beta_treat",
+    "eta_kappa0",
+    "eta_kappa_tag",
+    "kappa_treat",
+    "logit_p0",
+    "logit_p_tag",
+    "mu0",
+    "mu_tag",
+    "mu_tag_kappa",
+    "mu_treat",
+    "sigma_kappa_tag",
+    "sigma_p_tag"
+  ],
+  "sha256": "075b2c3927c02d8688e1e2b812285644685a4801a3becca85aceb4c64676c509"
+}
