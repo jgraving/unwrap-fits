@@ -64,6 +64,17 @@ On this branch the full locust density–order models (`locust_density_own_direc
 | `locust_density_individual_direction` | 1 | 1.0028 | 1,638 | 3,120 | **not passed** |
 <!-- rows -->
 
+### Tests with target_accept 0.95 (`*_ta95`)
+
+Not used in the study. The two full models that miss the gate with 1 divergent transition were each sampled once more with target_accept 0.95 instead of 0.9 and nothing else changed (same model, priors, data, tuning, draws and seed 123). The 0.9 fits are kept as they are.
+
+| Fit | Divergences | Max R-hat | Min bulk ESS | Min tail ESS | Gate |
+| --- | --- | --- | --- | --- | --- |
+| `locust_density_own_direction_t_density_ta95` | 5 | 1.0037 | 881 | 1,273 | **not passed** |
+<!-- ta95 rows -->
+
+In the density-only test the 5 divergent transitions are all in one chain, within 15 draws (82 to 96). The parameter means are within 0.1 posterior SDs of the 0.9 fit and the SDs within 3%. The leave-one-locust-out score is 0.1 higher (SE 0.2).
+
 ## `fit_cache/locust_density_own_direction_*` — locust density–order models with sampled directions
 
 The density–order model with a mean direction sampled for each locust (`own_direction_model(df, rhs)` in `notebooks/locust_marching/models.py` of jgraving/unwrap). Each fit has 4 chains with 2,000 tuning steps and 3,000 draws, sampled with nutpie (low-rank mass matrix, target_accept 0.9, seed 123).
