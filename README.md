@@ -57,11 +57,11 @@ On this branch the full locust density–order models (`locust_density_own_direc
 | `hac_locust_density_own_direction_t_densityxt_order_integrated_every2` | 0 | 1.0062 | 1,541 | 1,912 | passed |
 | `hac_locust_density_own_direction_t_densityxt_order_integrated_every2_other` | 0 | 1.0056 | 1,445 | 1,539 | passed |
 | `hac_locust_density_own_direction_t_densityxt_order_integrated_every3` | 0 | 1.0070 | 1,445 | 2,108 | passed |
-| `locust_density_individual_direction_by_order` | | | | | still the softplus fit, refit to come |
 | `hac_locust_density_own_direction_intercept_integrated_every3` | 0 | 1.0062 | 1,236 | 1,641 | passed |
 | `hac_locust_density_own_direction_t_density_integrated_every3` | 0 | 1.0064 | 1,266 | 1,672 | passed |
 | `hac_locust_density_own_direction_t_order_integrated_every3` | 0 | 1.0062 | 1,752 | 1,834 | passed |
 | `locust_density_individual_direction` | 1 | 1.0028 | 1,638 | 3,120 | **not passed** |
+| `locust_density_individual_direction_by_order` | 0 | 1.0027 | 2,167 | 2,340 | passed |
 <!-- rows -->
 
 ### Tests with target_accept 0.95 (`*_ta95`)
