@@ -48,6 +48,10 @@ On this branch the full locust density–order models (`locust_density_own_direc
 | Fit | Divergences | Max R-hat | Min bulk ESS | Min tail ESS | Gate |
 | --- | --- | --- | --- | --- | --- |
 | `locust_density_own_direction_t_densityxt_order_integrated` | 0 | 1.0059 | 1,421 | 1,691 | passed |
+| `locust_density_own_direction_t_densitypt_order_integrated` | 0 | 1.0049 | 1,040 | 1,867 | passed |
+| `locust_density_own_direction_t_order_integrated` | 0 | 1.0054 | 1,490 | 1,586 | passed |
+| `locust_density_own_direction_t_density_integrated` | 0 | 1.0051 | 1,377 | 1,724 | passed |
+| `locust_density_own_direction_intercept_integrated` | 0 | 1.0063 | 1,494 | 1,711 | passed |
 | `locust_density_own_direction_t_density` | 1 | 1.0034 | 1,239 | 2,974 | **not passed** |
 | `locust_density_own_direction_t_densitypt_order` | 0 | 1.0059 | 1,069 | 2,460 | passed |
 | `locust_density_own_direction_t_densityxt_order` | 0 | 1.0076 | 1,353 | 2,694 | passed |
@@ -111,6 +115,7 @@ The density–order model with a mean direction sampled for each locust (`own_di
 - `locust_density_own_direction_t_density.nc` (density only)
 - `locust_density_own_direction_intercept.nc` (intercept only)
 - `locust_density_own_direction_t_densityxt_order_integrated.nc` (density × order with the directions integrated out, 1,000 draws): the faster alternative that the notebook checks against the sampled fit.
+- `locust_density_own_direction_{t_densitypt_order,t_order,t_density,intercept}_integrated.nc`: the other four predictor sets with the directions integrated out, with the same settings. `notebooks/locust_marching/compare_integrated.py` in jgraving/unwrap (branch `locust-integrated-fits`) compares all five with the sampled fits.
 
 ## `fit_cache/locust_density_individual_direction*` — locust density–order models with a mean direction for each locust, in Bambi
 
