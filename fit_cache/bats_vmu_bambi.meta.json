@@ -1,0 +1,111 @@
+{
+  "data_sha256": "cab4c6dcea063dd04e42049ea5d068fba7f546c7a05432367b3fed0d1d29f882",
+  "extra": {
+    "backend": "jax",
+    "chains": 4,
+    "draws": 4000,
+    "inference_method": "nutpie",
+    "model": "vmu_bambi",
+    "mu_tag_kappa_prior": "LogNormal(log 30, 0.5)",
+    "seed": 123,
+    "stripped": [
+      "log_likelihood"
+    ],
+    "target_accept": 0.9,
+    "tune": 2000,
+    "unwrap_commit": "c27479599fe38badbbf5b01acc94202b0a326473",
+    "versions": {
+      "arviz": "1.4.0",
+      "bambi": "0.22.0",
+      "jax": "0.12.1",
+      "numpy": "2.5.5",
+      "nutpie": "0.16.11",
+      "pymc": "6.5.0",
+      "pytensor": "3.4.1"
+    }
+  },
+  "n_posterior_vars": 14,
+  "posterior_shapes": {
+    "1|tag": [
+      4,
+      4000,
+      67
+    ],
+    "1|tag_kappa": [
+      4,
+      4000
+    ],
+    "Intercept": [
+      4,
+      4000
+    ],
+    "kappa_1|tag": [
+      4,
+      4000,
+      67
+    ],
+    "kappa_1|tag_offset": [
+      4,
+      4000,
+      67
+    ],
+    "kappa_1|tag_sigma": [
+      4,
+      4000
+    ],
+    "kappa_Intercept": [
+      4,
+      4000
+    ],
+    "kappa_treatment": [
+      4,
+      4000,
+      3
+    ],
+    "treatment": [
+      4,
+      4000,
+      3
+    ],
+    "w_1|tag": [
+      4,
+      4000,
+      67
+    ],
+    "w_1|tag_offset": [
+      4,
+      4000,
+      67
+    ],
+    "w_1|tag_sigma": [
+      4,
+      4000
+    ],
+    "w_Intercept": [
+      4,
+      4000
+    ],
+    "w_treatment": [
+      4,
+      4000,
+      3
+    ]
+  },
+  "posterior_vars": [
+    "1|tag",
+    "1|tag_kappa",
+    "Intercept",
+    "kappa_1|tag",
+    "kappa_1|tag_offset",
+    "kappa_1|tag_sigma",
+    "kappa_Intercept",
+    "kappa_treatment",
+    "treatment",
+    "w_1|tag",
+    "w_1|tag_offset",
+    "w_1|tag_sigma",
+    "w_Intercept",
+    "w_treatment"
+  ],
+  "sha256": "8ee1cba7c9a3f3ea21ed809e94bd5c0a716ee5d14ba6d6d2d4bdd3cdf1ce7bf5"
+}
