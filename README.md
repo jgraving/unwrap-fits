@@ -16,6 +16,8 @@ Added or replaced since:
 
 The earlier versions of these files are in the archive. Both changes are described in jgraving/unwrap#563.
 
+Also added: `checks/`, the fits behind the December 2026 prior and link checks (see `checks/README.md`). The check scripts in jgraving/unwrap load some of them. No notebook or figure does.
+
 Also added: the zebra fits whose names contain `_spread`, with neighbor alignment as the angular spread of the neighbors' headings (see the Zebra paragraph below), and the rows of their four tables in `fit_cache/data_rows/`. The fits they follow, without `_spread`, are unchanged.
 
 Also added: the R fits of the locust density–order models with a mean direction for each locust, and the R refits on thinned steps (see the `hac_*` section below), from jgraving/unwrap#577.
