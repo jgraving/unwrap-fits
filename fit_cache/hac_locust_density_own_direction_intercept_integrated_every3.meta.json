@@ -1,5 +1,5 @@
 {
-  "data_sha256": "e041a01c61c8b45c04ee839af7e63ae62beb82edcafe02f252b03c54ff51fe7d",
+  "data_sha256": "11f595f06a0cf2e796a5be44d215b3f63f063588e2c4bf46fe2012789abee21d",
   "extra": {
     "adaptation": "low_rank",
     "agreement_priors": "intercept Normal(inverse_softplus(2), 1), slopes and interaction Normal(0, 2)",
@@ -36,7 +36,7 @@
     "z": [
       4,
       1000,
-      444
+      454
     ]
   },
   "posterior_vars": [
@@ -46,5 +46,5 @@
     "sigma",
     "z"
   ],
-  "sha256": "8d63347267ac6b2670cdcb43bf0691947e0a13e06decf1a18ed704bf14dbb7d0"
+  "sha256": "ccf3ef6e0390420b1c7719d0c391079c9454d4833f9294f665135c65d581a75c"
 }
