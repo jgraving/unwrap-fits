@@ -1,6 +1,6 @@
 # Fits behind the prior and link checks, December 2026
 
-These fits are a record. No notebook or figure loads them. The tables and scripts are in jgraving/unwrap, branch `prior-and-link-checks`, `assets/prior_and_link_checks/`.
+These fits are a record. No notebook or figure loads them, but some check scripts do. The tables and scripts are in jgraving/unwrap, branch `prior-and-link-checks`, `assets/prior_and_link_checks/`.
 
 `link/`: a log link instead of softplus on the concentration (`link_check.md`).
 
@@ -11,6 +11,7 @@ These fits are a record. No notebook or figure loads them. The tables and script
 | `beetleswide_sp.nc` | beetles, softplus, with wide priors |
 | `bats.nc`, `batsw.nc` | bats, log link, with matched and with wide priors |
 | `bats_softplus.nc` | bats, softplus reference (`bat_softplus/bats_vmu_h2.nc` in the report) |
+| `locust_density_softplus_both.nc`, `locust_density_log_kappa.nc`, `locust_density_log_kappa_mu.nc`, `locust_density_log_both.nc`, `locust_density_log_both_wide.nc` | locust density × order on the steps of 9 body lengths, with the mean directions integrated out: softplus for both concentrations, log for κ only, log for κ_μ only, log for both, and log for both with wide priors. All pass the checks: max R-hat 1.009, min bulk ESS 1,254, min tail ESS 449, no divergences. Loaded by `notebooks/locust_marching/checks/link.py` in jgraving/unwrap |
 | `locust_decision_log.nc` | locust decision on the steps of 9 body lengths, log link. Passes all checks: max R-hat 1.0012, min bulk ESS 2,748, min tail ESS 3,734, no divergences. Loaded by `notebooks/locust_decision/checks/link.py` in jgraving/unwrap |
 | `failed/dec.nc`, `failed/dec2.nc` | locust decision on the earlier steps of 6 body lengths, log link. **Both failed the sampling checks. Do not use their estimates.** |
 
