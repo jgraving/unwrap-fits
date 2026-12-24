@@ -72,7 +72,7 @@ jgraving/unwrap reports the fits with the locusts' mean directions integrated ou
 | `locust_density_own_direction_t_density_integrated` | 0 | 1.0054 | 1,203 | 1,023 | passed |
 | `locust_density_own_direction_intercept_integrated` | 0 | 1.0067 | 1,207 | 1,161 | passed |
 | `locust_density_own_direction_t_density` | 1 | 1.006 | 999 | 1,906 | **not passed** |
-| `locust_density_own_direction_t_densitypt_order` | – | – | – | – | refit running |
+| `locust_density_own_direction_t_densitypt_order` | 0 | 1.0050 | 1,017 | 2,158 | passed |
 | `locust_density_own_direction_t_densityxt_order` | 0 | 1.003 | ≥ 1,923 | ≥ 1,923 | passed |
 | `locust_density_own_direction_t_order` | 0 | 1.005 | 1,359 | 2,564 | passed |
 | `locust_density_own_direction_intercept` | 0 | 1.003 | 655 | 1,744 | passed |
