@@ -153,7 +153,7 @@ The density–order model with a mean direction sampled for each locust (`own_di
 
 ## `fit_cache/locust_direction_*` and `locust_mix_*` — locust direction choice
 
-The models with one and with two preferred directions, in Python (`locust_direction_{unimodal,bimodal}.nc`) and R (`locust_mix_{unimodal,bimodal}.rds`), fitted to 2,383 steps of 51 locusts. No divergences in any of them. With two directions the sorted quantities converge (max R-hat 1.001 in Python and 1.003 in R). **With one direction the chains do not converge** (R-hat 1.54 in Python and 1.014 in R): each chain settles on a different mean direction, because the headings have two. The notebooks score each chain and use the one that predicts best.
+The models with one and with two preferred directions, in Python (`locust_direction_{unimodal,bimodal}.nc`) and R (`locust_mix_{unimodal,bimodal}.rds`), fitted to 2,383 steps of 51 locusts. No divergences in the fits below. The prior SD of the log concentration of the locusts' directions around the population's is 0.3. Two directions: max R-hat 1.003 on the sorted quantities in Python and R. One direction in Python: max R-hat 1.005, min bulk ESS 593. **The R fit with one direction, `locust_mix_unimodal.rds`, still has the earlier prior SD of 0.1, with which its chains do not converge** (R-hat 1.014, and 1.54 in Python). Its refit with 0.3 is running.
 
 ## `fit_cache/locust_density_individual_direction*` — locust density–order models with a mean direction for each locust, in Bambi
 
@@ -179,7 +179,7 @@ The trajectory models refitted to every second step of each animal's path: the d
 The R correlated-steps notebook loads these. All have 4 chains, no divergences and R-hat of at most 1.01.
 
 - `hac_r_locust_density_own_direction_every2` and `_every2_other`: the R locust density × order model (next section) on each half of the steps. `hac_r_locust_density_own_direction_*_every3`: its five predictor sets on every third step. 4,000 draws per chain, max R-hat 1.006.
-- `hac_r_locust_direction_bimodal_every2`: the locust direction-choice mixture on every second step, 4,000 draws per chain, max R-hat 1.003 on the sorted quantities.
+- `hac_r_locust_direction_bimodal_every2`: the locust direction-choice mixture on every second step, 4,000 draws per chain, max R-hat 1.002 on the sorted quantities, bulk ESS of at least 2,204, no divergences. Same prior SD of 0.3 as the full fit.
 - `hac_r_bats_vmu_h2_every2`: the bat vMU on every second step, with the LogNormal(log 30, 0.5) prior on the between-bat concentration of directions. 2,000 draws per chain, max R-hat 1.007, bulk ESS of at least 748.
 - `hac_r_zebra_masked5m_k3_log_lin_spread_M2_every2`: see the Zebra paragraph above.
 
