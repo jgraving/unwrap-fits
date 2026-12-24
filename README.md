@@ -102,18 +102,31 @@ One table per fit with each of the 454 locusts' ELPD (`elpd_i`) and Pareto k, wr
 | `locust_density_own_direction_intercept_integrated` | −25,606.47 | −201.85 | 19.52 | 0.11 |
 | `locust_density_individual_direction_by_order` | −25,411.38 | −6.76 | 5.63 | 0.37 |
 | `locust_density_individual_direction` | −25,477.16 | −72.54 | 12.21 | 0.24 |
+| `locust_density_own_direction_t_densityxt_order` | −25,404.74 | −0.12 | 0.09 | 0.32 |
+| `locust_density_own_direction_t_order` | −25,427.93 | −23.30 | 8.85 | 0.21 |
+| `locust_density_own_direction_t_density` | −25,593.63 | −189.01 | 19.05 | 0.14 |
+| `locust_density_own_direction_intercept` | −25,606.49 | −201.86 | 19.53 | 0.16 |
 
-The tables of the other fits (sampled directions and thinned steps) are still the scores of the earlier fits on steps of 6 body lengths, for 444 locusts, and must not be compared with these.
+Still from the earlier fits on steps of 6 body lengths, for 444 locusts: `locust_density_own_direction_t_densitypt_order`.
 
-Every third step, from the earlier fits on steps of 6 body lengths:
+Every third step:
 
 | Fit | ELPD | Difference | SE | Max Pareto k |
 | --- | --- | --- | --- | --- |
-| `hac_locust_density_own_direction_t_densityxt_order_integrated_every3` | −10,470.56 | – | – | 0.48 |
-| `hac_locust_density_own_direction_t_densitypt_order_integrated_every3` | −10,479.50 | −8.95 | 4.79 | 0.27 |
-| `hac_locust_density_own_direction_t_order_integrated_every3` | −10,485.08 | −14.52 | 6.93 | 0.22 |
-| `hac_locust_density_own_direction_t_density_integrated_every3` | −10,618.96 | −148.40 | 16.88 | 0.17 |
-| `hac_locust_density_own_direction_intercept_integrated_every3` | −10,627.12 | −156.56 | 17.44 | 0.17 |
+| `hac_locust_density_own_direction_t_densityxt_order_integrated_every3` | −9,179.51 | – | – | 0.29 |
+| `hac_locust_density_own_direction_t_densitypt_order_integrated_every3` | −9,187.38 | −7.87 | 4.76 | 0.27 |
+| `hac_locust_density_own_direction_t_order_integrated_every3` | −9,195.77 | −16.26 | 6.99 | 0.28 |
+| `hac_locust_density_own_direction_t_density_integrated_every3` | −9,331.77 | −152.27 | 17.29 | 0.31 |
+| `hac_locust_density_own_direction_intercept_integrated_every3` | −9,342.28 | −162.77 | 17.60 | 0.19 |
+
+Every second step, and the other half of the steps, which 5 locusts don't have. The two are fits of different data, so their scores can't be compared.
+
+| Fit | Locusts | ELPD | Max Pareto k |
+| --- | --- | --- | --- |
+| `hac_locust_density_own_direction_t_densityxt_order_integrated_every2` | 454 | −13,278.78 | 0.34 |
+| `hac_locust_density_own_direction_t_densityxt_order_integrated_every2_other` | 449 | −12,858.17 | 0.33 |
+
+The tables of the `_ta95` tests are still on steps of 6 body lengths.
 
 ### Tests with target_accept 0.95 (`*_ta95`)
 
