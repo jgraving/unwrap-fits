@@ -16,6 +16,10 @@ Added or replaced since:
 
 The earlier versions of these files are in the archive. Both changes are described in jgraving/unwrap#563.
 
+- the locust fits of both studies, refitted on steps of 9 body lengths. The old steps were 6 body lengths long and cut out loops of the path, because each step ended at the recorded point nearest to the step length instead of where the path first crosses it. The data now have 19,015 steps of 454 locusts for order and density, and 2,383 steps of 51 locusts for the direction choice. Models, priors and seeds are unchanged. The sampler settings are too, except in the Python direction choice fits, which now have 4,000 tuning steps and 4,000 draws per chain (2,000 and 1,000 before, 3,000 draws on every second step). The files replaced are `locust_direction_*`, `locust_mix_*`, `locust_density_own_direction_*` (without `_ta95` and `_log_*`), `locust_density_individual_direction*`, `locust_density_mean_direction`, `locust_d_own_direction_log_kappa_*`, `locust_d_mean_direction` and the thinned refits `hac_*locust*` of these models. The versions on the old steps are in the history of this repository at fd963d6. See jgraving/unwrap#661.
+
+These locust files are still on the old steps, and no figure or notebook result uses them: `locust_density_hier*`, `hac_locust_density_hier_*`, `locust_d_final`, `locust_d_hier_*`, the `_ta95` and `_log_*` tests, `hac_locust_density_own_direction_t_densityxt_order_every2` (sampled directions) and the locust fits in `checks/`.
+
 Also added: `checks/`, the fits behind the December 2026 prior and link checks (see `checks/README.md`). The check scripts in jgraving/unwrap load some of them. No notebook or figure does.
 
 Also added: the zebra fits whose names contain `_spread`, with neighbor alignment as the angular spread of the neighbors' headings (see the Zebra paragraph below), and the rows of their four tables in `fit_cache/data_rows/`. The fits they follow, without `_spread`, are unchanged.
@@ -58,34 +62,36 @@ New snapshots are added here. Each file is under GitHub's 100 MB limit.
 
 ## Locust density–order models with a mean direction for each locust
 
-jgraving/unwrap reports the fits with the locusts' mean directions integrated out (`*_integrated`) and uses the sampled ones as a check. The full locust density–order models (`locust_density_own_direction_*`), their thinned refits (`hac_locust_density_own_direction_*_integrated_every*`) and the two Bambi models (`locust_density_individual_direction*`) have a log link on κ, the concentration of a locust's headings, and softplus on κ_μ, the agreement between locusts. Priors on the log scale: intercept Normal(log 2, 0.5), slopes and interaction Normal(0, 1), between-locust SD HalfNormal(1). The files keep their names, so the softplus versions are in the history at bb98cb27. `hac_locust_density_own_direction_t_densityxt_order_every2` (sampled directions, every second step) was not refitted and still has the softplus link. `locust_density_mean_direction` is unchanged. Gate results:
+jgraving/unwrap reports the fits with the locusts' mean directions integrated out (`*_integrated`) and uses the sampled ones as a check. The full locust density–order models (`locust_density_own_direction_*`), their thinned refits (`hac_locust_density_own_direction_*_integrated_every*`) and the two Bambi models (`locust_density_individual_direction*`) have a log link on κ, the concentration of a locust's headings, and softplus on κ_μ, the agreement between locusts. Priors on the log scale: intercept Normal(log 2, 0.5), slopes and interaction Normal(0, 1), between-locust SD HalfNormal(1). The files keep their names, so the softplus versions are in the history at bb98cb27. `hac_locust_density_own_direction_t_densityxt_order_every2` (sampled directions, every second step) was not refitted and still has the softplus link. Gate results on the steps of 9 body lengths:
 
 | Fit | Divergences | Max R-hat | Min bulk ESS | Min tail ESS | Gate |
 | --- | --- | --- | --- | --- | --- |
-| `locust_density_own_direction_t_densityxt_order_integrated` | 0 | 1.0059 | 1,421 | 1,691 | passed |
-| `locust_density_own_direction_t_densitypt_order_integrated` | 0 | 1.0049 | 1,040 | 1,867 | passed |
-| `locust_density_own_direction_t_order_integrated` | 0 | 1.0054 | 1,490 | 1,586 | passed |
-| `locust_density_own_direction_t_density_integrated` | 0 | 1.0051 | 1,377 | 1,724 | passed |
-| `locust_density_own_direction_intercept_integrated` | 0 | 1.0063 | 1,494 | 1,711 | passed |
-| `locust_density_own_direction_t_density` | 1 | 1.0034 | 1,239 | 2,974 | **not passed** |
-| `locust_density_own_direction_t_densitypt_order` | 0 | 1.0059 | 1,069 | 2,460 | passed |
-| `locust_density_own_direction_t_densityxt_order` | 0 | 1.0076 | 1,353 | 2,694 | passed |
-| `locust_density_own_direction_t_order` | 0 | 1.0027 | 1,780 | 3,323 | passed |
-| `locust_density_own_direction_intercept` | 1 | 1.0028 | 1,009 | 2,453 | **not passed** |
-| `hac_locust_density_own_direction_t_densitypt_order_integrated_every3` | 0 | 1.0057 | 1,666 | 1,826 | passed |
-| `hac_locust_density_own_direction_t_densityxt_order_integrated_every2` | 0 | 1.0062 | 1,541 | 1,912 | passed |
-| `hac_locust_density_own_direction_t_densityxt_order_integrated_every2_other` | 0 | 1.0056 | 1,445 | 1,539 | passed |
-| `hac_locust_density_own_direction_t_densityxt_order_integrated_every3` | 0 | 1.0070 | 1,445 | 2,108 | passed |
-| `hac_locust_density_own_direction_intercept_integrated_every3` | 0 | 1.0062 | 1,236 | 1,641 | passed |
-| `hac_locust_density_own_direction_t_density_integrated_every3` | 0 | 1.0064 | 1,266 | 1,672 | passed |
-| `hac_locust_density_own_direction_t_order_integrated_every3` | 0 | 1.0062 | 1,752 | 1,834 | passed |
-| `locust_density_individual_direction` | 1 | 1.0028 | 1,638 | 3,120 | **not passed** |
-| `locust_density_individual_direction_by_order` | 0 | 1.0027 | 2,167 | 2,340 | passed |
+| `locust_density_own_direction_t_densityxt_order_integrated` | 0 | 1.0064 | 931 | 1,341 | passed |
+| `locust_density_own_direction_t_densitypt_order_integrated` | 0 | 1.0058 | 1,307 | 1,562 | passed |
+| `locust_density_own_direction_t_order_integrated` | 0 | 1.0067 | 1,483 | 1,700 | passed |
+| `locust_density_own_direction_t_density_integrated` | 0 | 1.0054 | 1,203 | 1,023 | passed |
+| `locust_density_own_direction_intercept_integrated` | 0 | 1.0067 | 1,207 | 1,161 | passed |
+| `locust_density_own_direction_t_density` | 1 | 1.006 | 999 | 1,906 | **not passed** |
+| `locust_density_own_direction_t_densitypt_order` | – | – | – | – | refit running |
+| `locust_density_own_direction_t_densityxt_order` | – | – | – | – | refit running |
+| `locust_density_own_direction_t_order` | – | – | – | – | refit running |
+| `locust_density_own_direction_intercept` | 0 | 1.003 | 655 | 1,744 | passed |
+| `hac_locust_density_own_direction_t_densitypt_order_integrated_every3` | 0 | 1.007 | 1,318 | 1,869 | passed |
+| `hac_locust_density_own_direction_t_densityxt_order_integrated_every2` | 0 | 1.005 | 1,300 | 1,811 | passed |
+| `hac_locust_density_own_direction_t_densityxt_order_integrated_every2_other` | 0 | 1.0082 | 1,317 | 1,576 | passed |
+| `hac_locust_density_own_direction_t_densityxt_order_integrated_every3` | 0 | 1.006 | 1,281 | 1,632 | passed |
+| `hac_locust_density_own_direction_intercept_integrated_every3` | 0 | 1.008 | 1,343 | 1,288 | passed |
+| `hac_locust_density_own_direction_t_density_integrated_every3` | 0 | 1.005 | 950 | 1,412 | passed |
+| `hac_locust_density_own_direction_t_order_integrated_every3` | 0 | 1.006 | 1,254 | 1,809 | passed |
+| `locust_density_individual_direction` | 0 | 1.004 | ≥ 1,540 | ≥ 1,540 | passed |
+| `locust_density_individual_direction_by_order` | – | – | – | – | refit running |
 <!-- rows -->
+
+`locust_density_own_direction_t_density` has 1 divergent transition in 12,000 draws and so does not pass. It is kept as it is, because it only checks the integrated fit, which passes and is the one reported.
 
 ### Leave-one-locust-out scores (`loio/locust_density/`)
 
-One table per fit with each of the 444 locusts' ELPD (`elpd_i`) and Pareto k, written by `posthoc.own_direction_loio`. Differences are paired, from the first row of each table.
+**The tables in this section are still the scores of the earlier fits on steps of 6 body lengths and will be replaced with those of the new fits.** One table per fit with each of the 444 locusts' ELPD (`elpd_i`) and Pareto k, written by `posthoc.own_direction_loio`. Differences are paired, from the first row of each table.
 
 | Fit | ELPD | Difference | SE | Max Pareto k |
 | --- | --- | --- | --- | --- |
@@ -136,6 +142,10 @@ The density–order model with a mean direction sampled for each locust (`own_di
 - `locust_density_own_direction_t_densityxt_order_integrated.nc` (density × order with the directions integrated out, 1,000 draws): the reported density × order fit.
 - `locust_density_own_direction_{t_densitypt_order,t_order,t_density,intercept}_integrated.nc`: the other four predictor sets with the directions integrated out, with the same settings, also reported. `notebooks/locust_marching/compare_integrated.py` in jgraving/unwrap compares all five with the sampled fits.
 
+## `fit_cache/locust_direction_*` and `locust_mix_*` — locust direction choice
+
+The models with one and with two preferred directions, in Python (`locust_direction_{unimodal,bimodal}.nc`) and R (`locust_mix_{unimodal,bimodal}.rds`), fitted to 2,383 steps of 51 locusts. No divergences in any of them. With two directions the sorted quantities converge (max R-hat 1.001 in Python and 1.003 in R). **With one direction the chains do not converge** (R-hat 1.54 in Python and 1.014 in R): each chain settles on a different mean direction, because the headings have two. The notebooks score each chain and use the one that predicts best.
+
 ## `fit_cache/locust_density_individual_direction*` — locust density–order models with a mean direction for each locust, in Bambi
 
 `individual_direction_model(df, by_order)` in `notebooks/locust_marching/models.py` of jgraving/unwrap: a plain Bambi formula with no direction intercept, so each group effect is a locust's mean direction itself. The concentration of the headings depends on density × order in both. 4 chains, 2,000 tuning steps, 3,000 draws, seed 123.
@@ -147,11 +157,11 @@ The files leave out `kappa_1|animal_id`, which is `kappa_1|animal_id_offset` tim
 
 ## `fit_cache/locust_density_mean_direction` — locust density–order model of one mean direction per locust
 
-The simple first model of the density–order study: density × order on the direction and concentration of one mean direction per locust, with no random effects (`mean_direction_model` in `notebooks/locust_marching/models.py`). 4 chains, 2,000 tuning steps, 1,000 draws, seed 123. It passes the study's gates: 0 divergences, max R-hat 1.002, min bulk ESS 5,577, min tail ESS 2,914.
+The simple first model of the density–order study: density × order on the direction and concentration of one mean direction per locust, with no random effects (`mean_direction_model` in `notebooks/locust_marching/models.py`). 4 chains, 2,000 tuning steps, 1,000 draws, seed 123. It passes the study's gates: 0 divergences, max R-hat 1.002, min bulk ESS 5,240, min tail ESS 2,522.
 
 ## `fit_cache/hac_*` — refits on thinned steps (serial-dependence appendix)
 
-The trajectory models refitted to every second step of each animal's path: the density–order final fit on both halves, the locust direction-choice bimodal mixture, the bat vMU and the zebra "+ neighbor alignment" model. The five density–order candidates are also refitted to every third step. Each uses the specification, sampler settings and seed of the study's own pinned fit. The thinned tables come from `notebooks/correlated_steps/data.py` in jgraving/unwrap. The locust mixture is the exception: with the study's 1,000 draws per chain it missed the gates on one locust (R-hat 1.030, bulk ESS 158), so it is sampled with 3,000 (R-hat 1.006, ESS 840). The bat snapshot leaves out the per-step `mu`, `kappa` and `p_goal`, which are rebuilt from the stored draws on load.
+The trajectory models refitted to every second step of each animal's path: the density–order final fit on both halves, the locust direction-choice bimodal mixture, the bat vMU and the zebra "+ neighbor alignment" model. The five density–order candidates are also refitted to every third step. Each uses the specification, sampler settings and seed of the study's own pinned fit. The thinned tables come from `notebooks/correlated_steps/data.py` in jgraving/unwrap. On every second step the locust mixture has no divergences and a max R-hat of 1.003. The bat snapshot leaves out the per-step `mu`, `kappa` and `p_goal`, which are rebuilt from the stored draws on load.
 
 `hac_zebra_masked5m_k3_log_lin_M2_every2` is the zebra "+ neighbor alignment" model refitted to every second 5 m step. `hac_zebra_masked2m_k3_log_lin_M2` is the same model fitted to all steps of the zebra table rediscretized at 2 m (predictors standardized within the 2 m table), for the step-length section of the appendix. `hac_zebra_masked5m_k3_log_lin_spread_M2_every2` and `hac_zebra_masked2m_k3_log_lin_spread_M2` are the same two refits with neighbor alignment as the angular spread.
 
@@ -159,18 +169,18 @@ The trajectory models refitted to every second step of each animal's path: the d
 
 The R correlated-steps notebook loads these. All have 4 chains, no divergences and R-hat of at most 1.01.
 
-- `hac_r_locust_density_own_direction_every2` and `_every2_other`: the R locust density × order model (next section) on each half of the steps. `hac_r_locust_density_own_direction_*_every3`: its five predictor sets on every third step. 4,000 draws per chain, max R-hat 1.003, bulk ESS of at least 5,152.
-- `hac_r_locust_direction_bimodal_every2`: the locust direction-choice mixture on every second step, copied from the archive. 4,000 draws per chain, max R-hat 1.002, bulk ESS of at least 1,388 on the sorted quantities.
+- `hac_r_locust_density_own_direction_every2` and `_every2_other`: the R locust density × order model (next section) on each half of the steps. `hac_r_locust_density_own_direction_*_every3`: its five predictor sets on every third step. 4,000 draws per chain, max R-hat 1.006.
+- `hac_r_locust_direction_bimodal_every2`: the locust direction-choice mixture on every second step, 4,000 draws per chain, max R-hat 1.003 on the sorted quantities.
 - `hac_r_bats_vmu_h2_every2`: the bat vMU on every second step, with the LogNormal(log 30, 0.5) prior on the between-bat concentration of directions. 2,000 draws per chain, max R-hat 1.007, bulk ESS of at least 748.
 - `hac_r_zebra_masked5m_k3_log_lin_spread_M2_every2`: see the Zebra paragraph above.
 
 ## `fit_cache/locust_d_*` — R fits of the locust density–order models
 
-- `locust_d_own_direction_log_kappa_{Density_x_Order,Density_Order,Order,Density,Intercept_only}.rds`: the full model with five predictor sets, fitted in Stan with `notebooks_r/locust_marching/own_direction.stan` in jgraving/unwrap. Each locust has its own mean direction, which is integrated out and then drawn. κ has a log link and κ_μ a softplus link. 4 chains of 4,000 draws, tune 2,000, adapt_delta 0.95, seed 123. No divergences, max R-hat 1.003, bulk ESS of at least 1,767 and tail ESS of at least 3,436. They match the Python fits.
-- `locust_d_mean_direction.rds`: the simplest model, one mean direction per locust, fitted in brms. No divergences, R-hat 1.002, bulk ESS 3,580, tail ESS 4,740.
+- `locust_d_own_direction_log_kappa_{Density_x_Order,Density_Order,Order,Density,Intercept_only}.rds`: the full model with five predictor sets, fitted in Stan with `notebooks_r/locust_marching/own_direction.stan` in jgraving/unwrap. Each locust has its own mean direction, which is integrated out and then drawn. κ has a log link and κ_μ a softplus link. 4 chains of 4,000 draws, tune 2,000, adapt_delta 0.95, seed 123. No divergences, max R-hat 1.006 and bulk ESS of at least 916. They match the Python fits.
+- `locust_d_mean_direction.rds`: the simplest model, one mean direction per locust, fitted in brms. No divergences, R-hat of at most 1.006 and bulk ESS of at least 916.
 - `locust_d_final.rds` and `locust_d_hier_*.rds`: an earlier model in which locusts under one stimulus share a mean direction.
 
-`hac_locust_density_own_direction_t_densityxt_order_every2` is the density × order model with a sampled direction for each locust, refitted to every second step (11,988 steps of 444 locusts, the same rows as `hac_locust_density_hier_every2`) with 3,000 draws. It passes the gates: 0 divergences, max R-hat 1.004, min bulk ESS 2,046, min tail ESS 738.
+`hac_locust_density_own_direction_t_densityxt_order_every2` is the density × order model with a sampled direction for each locust, refitted to every second step (11,988 of the old steps, 444 locusts, the same rows as `hac_locust_density_hier_every2`) with 3,000 draws. It passes the gates: 0 divergences, max R-hat 1.004, min bulk ESS 2,046, min tail ESS 738.
 
 ## `fit_cache/beetles_loio_refit_light_without_7.nc` — LOIO exact refit
 
@@ -197,7 +207,7 @@ They use the same priors, sampler settings and seed as `bats_vmu_h2` (4 chains, 
 
 `own_direction_model(df, rhs, integrate=True)` of jgraving/unwrap (each locust's mean direction integrated out), refitted by `notebooks/correlated_steps/fit.py` with 4 chains, 2,000 tuning steps, 1,000 draws and seed 123. All seven pass the gates with 0 divergences.
 
-The `every2` tables have 11,988 steps, `every2_other` 11,752 and `every3` 8,071.
+The `every2` table has 9,621 steps, `every2_other` 9,394 and `every3` 6,483.
 
 `every2` keeps every second step starting from the first, `every2_other` the other half, and `every3` every third step.
 
