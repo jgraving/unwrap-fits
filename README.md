@@ -74,7 +74,7 @@ jgraving/unwrap reports the fits with the locusts' mean directions integrated ou
 | `locust_density_own_direction_t_density` | 1 | 1.006 | 999 | 1,906 | **not passed** |
 | `locust_density_own_direction_t_densitypt_order` | – | – | – | – | refit running |
 | `locust_density_own_direction_t_densityxt_order` | – | – | – | – | refit running |
-| `locust_density_own_direction_t_order` | – | – | – | – | refit running |
+| `locust_density_own_direction_t_order` | 0 | 1.005 | 1,359 | 2,564 | passed |
 | `locust_density_own_direction_intercept` | 0 | 1.003 | 655 | 1,744 | passed |
 | `hac_locust_density_own_direction_t_densitypt_order_integrated_every3` | 0 | 1.007 | 1,318 | 1,869 | passed |
 | `hac_locust_density_own_direction_t_densityxt_order_integrated_every2` | 0 | 1.005 | 1,300 | 1,811 | passed |
@@ -100,6 +100,8 @@ One table per fit with each of the 454 locusts' ELPD (`elpd_i`) and Pareto k, wr
 | `locust_density_own_direction_t_order_integrated` | −25,427.88 | −23.26 | 8.84 | 0.23 |
 | `locust_density_own_direction_t_density_integrated` | −25,593.59 | −188.97 | 19.05 | 0.34 |
 | `locust_density_own_direction_intercept_integrated` | −25,606.47 | −201.85 | 19.52 | 0.11 |
+| `locust_density_individual_direction_by_order` | −25,411.38 | −6.76 | 5.63 | 0.37 |
+| `locust_density_individual_direction` | −25,477.16 | −72.54 | 12.21 | 0.24 |
 
 The tables of the other fits (sampled directions and thinned steps) are still the scores of the earlier fits on steps of 6 body lengths, for 444 locusts, and must not be compared with these.
 
