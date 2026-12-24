@@ -1,121 +1,122 @@
 {
+  "data_sha256": "fd0e43720f93f9b4e198b31c405db88261cb63c78898c7b6eba8d0737f2da8c3",
   "extra": {
-    "draws": 1000,
+    "draws": 4000,
     "mean_link": "identity",
     "model": "locust_direction_bimodal",
     "seed": 42,
     "target_accept": 0.9,
-    "tune": 2000
+    "tune": 4000
   },
   "n_posterior_vars": 17,
   "posterior_shapes": {
-    "kappa": [
-      4,
-      1000,
-      52,
-      2
-    ],
     "kappa_log_pop_unsorted": [
       4,
-      1000,
+      4000,
       2
     ],
     "kappa_log_unsorted": [
       4,
-      1000,
-      52,
+      4000,
+      51,
       2
     ],
-    "kappa_pop": [
+    "kappa_pop_sorted": [
       4,
-      1000,
+      4000,
       2
     ],
-    "kappa_sigma": [
+    "kappa_sigma_sorted": [
       4,
-      1000,
+      4000,
       2
     ],
     "kappa_sigma_unsorted": [
       4,
-      1000,
+      4000,
+      2
+    ],
+    "kappa_sorted": [
+      4,
+      4000,
+      51,
       2
     ],
     "logit_sigma": [
       4,
-      1000
+      4000
     ],
-    "mu": [
+    "mu_kappa_sorted": [
       4,
-      1000,
-      52,
-      2
-    ],
-    "mu_kappa": [
-      4,
-      1000,
+      4000,
       2
     ],
     "mu_kappa_unsorted": [
       4,
-      1000,
+      4000,
       2
     ],
-    "mu_pop": [
+    "mu_pop_sorted": [
       4,
-      1000,
+      4000,
       2
     ],
     "mu_pop_unsorted": [
       4,
-      1000,
+      4000,
+      2
+    ],
+    "mu_sorted": [
+      4,
+      4000,
+      51,
       2
     ],
     "mu_unsorted": [
       4,
-      1000,
-      52,
+      4000,
+      51,
       2
     ],
-    "weights": [
+    "weights_logit_pop_unsorted": [
       4,
-      1000,
-      52,
-      2
-    ],
-    "weights_logit_pop": [
-      4,
-      1000
+      4000
     ],
     "weights_logit_unsorted": [
       4,
-      1000,
-      52
+      4000,
+      51
     ],
-    "weights_pop": [
+    "weights_pop_sorted": [
       4,
-      1000,
+      4000,
+      2
+    ],
+    "weights_sorted": [
+      4,
+      4000,
+      51,
       2
     ]
   },
   "posterior_vars": [
-    "kappa",
     "kappa_log_pop_unsorted",
     "kappa_log_unsorted",
-    "kappa_pop",
-    "kappa_sigma",
+    "kappa_pop_sorted",
+    "kappa_sigma_sorted",
     "kappa_sigma_unsorted",
+    "kappa_sorted",
     "logit_sigma",
-    "mu",
-    "mu_kappa",
+    "mu_kappa_sorted",
     "mu_kappa_unsorted",
-    "mu_pop",
+    "mu_pop_sorted",
     "mu_pop_unsorted",
+    "mu_sorted",
     "mu_unsorted",
-    "weights",
-    "weights_logit_pop",
+    "weights_logit_pop_unsorted",
     "weights_logit_unsorted",
-    "weights_pop"
+    "weights_pop_sorted",
+    "weights_sorted"
   ],
-  "sha256": "602c2d12dca71836177f21bfa4c61ff226a6db6531b0405b20af0de10ca0452c"
+  "sha256": "b6c7b687ffcb26986b0a8f85339a61d38fafcce7d1ad38301271b584b51f5cac"
 }
