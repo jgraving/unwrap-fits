@@ -50,6 +50,8 @@ Zebra: `zebra_masked5m_k3_log_lin_M0..M4` (and the R `_v1` fits) are the models 
 
 `zebra_before_after_by_flight_integrated` (Python) and `zebra_before_after_by_flight_v1` (R, Stan) are the model of the headings before and after the approach, without the neighbors (`notebooks/zebra_group_escape/before_after.py` in jgraving/unwrap): 4 chains x 2,000 draws, tune 2,000, target_accept 0.95, seed 42. Python: 0 divergences, max R-hat 1.008, min ESS 506. R: 0 divergences, max R-hat 1.009, min ESS 766. Its checks on thinned steps and with other priors are on the branch `zebra-before-after`, which holds the commit that unwrap pins.
 
+The other zebra fits whose names contain `_spread` are checks of the final model, pinned by the scripts in `notebooks/zebra_group_escape/checks/` in jgraving/unwrap: other numbers of neighbors (`_k2_` to `_k12_`), the 3 nearest neighbors for the group heading only (`_head3_`) or for the concentration predictors only (`_conc3_`), a curve for speed (`_spread_Q2`), a softplus link (`_softplus_`), and neighbors at an earlier step (`_lag*`) with the matching fits on the same steps (`_same*`).
+
 New snapshots are added here. Each file is under GitHub's 100 MB limit.
 
 ## Locust density–order models with a mean direction for each locust
