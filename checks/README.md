@@ -11,7 +11,8 @@ These fits are a record. No notebook or figure loads them. The tables and script
 | `beetleswide_sp.nc` | beetles, softplus, with wide priors |
 | `bats.nc`, `batsw.nc` | bats, log link, with matched and with wide priors |
 | `bats_softplus.nc` | bats, softplus reference (`bat_softplus/bats_vmu_h2.nc` in the report) |
-| `failed/dec.nc`, `failed/dec2.nc` | locust decision, log link. **Both failed the sampling checks. Do not use their estimates.** |
+| `locust_decision_log.nc` | locust decision on the steps of 9 body lengths, log link. Passes all checks: max R-hat 1.0012, min bulk ESS 2,748, min tail ESS 3,734, no divergences. Loaded by `notebooks/locust_decision/checks/link.py` in jgraving/unwrap |
+| `failed/dec.nc`, `failed/dec2.nc` | locust decision on the earlier steps of 6 body lengths, log link. **Both failed the sampling checks. Do not use their estimates.** |
 
 `priors/`: wider priors and other link choices (`zebra_comparison.md`, `locust_order_density_comparison.md`).
 
