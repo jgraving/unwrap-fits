@@ -84,31 +84,26 @@ jgraving/unwrap reports the fits with the locusts' mean directions integrated ou
 | `hac_locust_density_own_direction_t_density_integrated_every3` | 0 | 1.005 | 950 | 1,412 | passed |
 | `hac_locust_density_own_direction_t_order_integrated_every3` | 0 | 1.006 | 1,254 | 1,809 | passed |
 | `locust_density_individual_direction` | 0 | 1.004 | ≥ 1,540 | ≥ 1,540 | passed |
-| `locust_density_individual_direction_by_order` | – | – | – | – | refit running |
+| `locust_density_individual_direction_by_order` | 0 | 1.0024 | 1,937 | 4,000 | passed |
 <!-- rows -->
 
 `locust_density_own_direction_t_density` has 1 divergent transition in 12,000 draws and so does not pass. It is kept as it is, because it only checks the integrated fit, which passes and is the one reported.
 
 ### Leave-one-locust-out scores (`loio/locust_density/`)
 
-**The tables in this section are still the scores of the earlier fits on steps of 6 body lengths and will be replaced with those of the new fits.** One table per fit with each of the 444 locusts' ELPD (`elpd_i`) and Pareto k, written by `posthoc.own_direction_loio`. Differences are paired, from the first row of each table.
+One table per fit with each of the 454 locusts' ELPD (`elpd_i`) and Pareto k, written by `posthoc.own_direction_group_loo` in jgraving/unwrap. Differences are paired, from the first row.
 
 | Fit | ELPD | Difference | SE | Max Pareto k |
 | --- | --- | --- | --- | --- |
-| `locust_density_own_direction_t_densityxt_order` | −28,883.91 | – | – | 0.34 |
-| `locust_density_own_direction_t_densitypt_order` | −28,893.58 | −9.67 | 5.10 | 0.15 |
-| `locust_density_own_direction_t_order` | −28,901.61 | −17.70 | 7.83 | 0.15 |
-| `locust_density_own_direction_t_density` | −29,049.93 | −166.02 | 17.80 | 0.20 |
-| `locust_density_own_direction_intercept` | −29,058.43 | −174.51 | 18.25 | 0.17 |
-| `locust_density_individual_direction` | −28,963.74 | −79.83 | 12.34 | 0.23 |
-| `locust_density_individual_direction_by_order` | −28,891.94 | −8.03 | 6.00 | 0.44 |
-| `locust_density_own_direction_t_densityxt_order_integrated` | −28,884.09 | −0.18 | 0.11 | 0.32 |
-| `locust_density_own_direction_t_densitypt_order_integrated` | −28,893.57 | −9.66 | 5.08 | 0.26 |
-| `locust_density_own_direction_t_order_integrated` | −28,901.63 | −17.72 | 7.85 | 0.20 |
-| `locust_density_own_direction_t_density_integrated` | −29,049.96 | −166.05 | 17.79 | 0.23 |
-| `locust_density_own_direction_intercept_integrated` | −29,058.40 | −174.49 | 18.27 | 0.15 |
+| `locust_density_own_direction_t_densityxt_order_integrated` | −25,404.62 | – | – | 0.33 |
+| `locust_density_own_direction_t_densitypt_order_integrated` | −25,416.60 | −11.98 | 6.00 | 0.20 |
+| `locust_density_own_direction_t_order_integrated` | −25,427.88 | −23.26 | 8.84 | 0.23 |
+| `locust_density_own_direction_t_density_integrated` | −25,593.59 | −188.97 | 19.05 | 0.34 |
+| `locust_density_own_direction_intercept_integrated` | −25,606.47 | −201.85 | 19.52 | 0.11 |
 
-Every third step:
+The tables of the other fits (sampled directions and thinned steps) are still the scores of the earlier fits on steps of 6 body lengths, for 444 locusts, and must not be compared with these.
+
+Every third step, from the earlier fits on steps of 6 body lengths:
 
 | Fit | ELPD | Difference | SE | Max Pareto k |
 | --- | --- | --- | --- | --- |
