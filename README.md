@@ -22,6 +22,8 @@ Also added: the zebra fits whose names contain `_spread`, with neighbor alignmen
 
 Also added: the R fits of the locust density–order models with a mean direction for each locust, and the R refits on thinned steps (see the `hac_*` section below), from jgraving/unwrap#577.
 
+Also added: `bats_vmu_bambi`, the bat von Mises–uniform mixture sampled in Bambi, kept as a check. The bat notebook and the paper use `bats_vmu_h2`, sampled from the same model written in PyMC. The two agree to within sampling noise (`bat_homing/checks/bambi_refit.py` in jgraving/unwrap). Same priors, sampler settings and seed: 4 chains of 4,000 draws, tune 2,000, target_accept 0.9, seed 123, sampled with nutpie on the JAX backend. 0 divergences, max R-hat 1.0015, min bulk ESS 2,583, min tail ESS 2,250.
+
 The archive is read-only. It was named unwrap-fits until 2026-12-22, when this repository (then unwrap-fits-slim)
 took over the name, so unwrap-fits commits recorded before that date are in the archive. It also holds the fits this
 repository leaves out:
