@@ -21,6 +21,7 @@ These fits are a record. No notebook or figure loads them, but some check script
 |---|---|
 | `zebra_uncapped.nc`, `zebra_c999.nc`, `zebra_raw.nc` | zebra, log link: no cap on the neighbors' alignment, a cap at 0.999, and alignment itself as the predictor |
 | `zsp_c99.nc`, `zsp_c999.nc`, `zsp_raw.nc` | zebra, softplus link: caps at 0.99 and 0.999, and alignment itself |
+| `locusts_bimodal_direction_prior_0.3.nc` | as the next one, with two directions per locust. Passes all checks: max R-hat 1.003, min bulk ESS 2,880, min tail ESS 2,752, no divergences. Loaded by the same script |
 | `locusts_unimodal_direction_prior_0.3.nc` | locust decision on the steps of 9 body lengths, one direction per locust, with SD 0.3 instead of 0.1 for the log concentration of the locusts' directions. Passes all checks: max R-hat 1.005, min bulk ESS 593, min tail ESS 956, no divergences. Loaded by `notebooks/locust_decision/checks/direction_prior.py` in jgraving/unwrap |
 | `failed/locusts_unimodal_direction_prior_0.5.nc`, `failed/locusts_bimodal_direction_prior_0.5.nc` | the same with SD 0.5, for one and for two directions per locust. **Neither passes the checks**: 4 divergences for one direction, and max R-hat 1.035 and min bulk ESS 167 for two. Loaded by the same script, which reports that they miss the checks |
 | `locust_0.nc` to `locust_4.nc` | the five locust density–order models, in the order of `MODELS`, with wider concentration priors |
