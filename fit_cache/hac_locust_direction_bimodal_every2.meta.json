@@ -1,6 +1,7 @@
 {
-  "data_sha256": "07357eaa956d199d7da463a7774f178adf8b46834bd8550d7b96f43cf27f4483",
+  "data_sha256": "bf5c320e32f696b376d7735790b9a2d4fa3883883c8a375e8708d853d25c5fce",
   "extra": {
+    "direction_prior": "concentration of the individual directions LogNormal(log(30), 0.3)",
     "draws": 4000,
     "every": 2,
     "model": "locust_decision: bimodal",
@@ -120,5 +121,5 @@
     "weights_pop_sorted",
     "weights_sorted"
   ],
-  "sha256": "1559de8fef5f10afe7259d4a6256335b6bb28fbe8f8d62ac37789141fb553a35"
+  "sha256": "fedc99c1cf76cde3f5bffb6cd0ba1f272b5ae98ccc2768b6932c5ae49e9f94af"
 }
