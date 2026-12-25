@@ -34,7 +34,7 @@ repository leaves out:
 
 - superseded fits (older zebra model ladders, older bat and zebra versions, superseded thinning refits, screening fits);
 - superseded R thinning refits (`hac_r_*`). The ones that the R correlated-steps notebook loads are here;
-- the zebra k-nearest-neighbor sweep (`zebra_knn_log_lin_*`). Its results are in unwrap `assets/zebra_knn/`, and `notebooks/zebra_group_escape/knn_sweep.py` refits it;
+- the zebra k-nearest-neighbor sweep (`zebra_knn_log_lin_*`). Its results are in unwrap `assets/zebra_knn/`, and `notebooks/zebra_group_escape/checks/neighbors.py` refits it;
 - the zebra squared-speed and 0.1 m shift sensitivity fits (`zebra_masked5m_k3_log_lin_Q0..Q2`, `_shift0p1_M2`). Their results are in unwrap `assets/zebra-group/` and `assets/zebra_log/`.
 
 Older snapshots are also in [jgraving/unwrap-data](https://github.com/jgraving/unwrap-data)'s history, at the revisions the unwrap figure scripts pin.
@@ -52,7 +52,7 @@ Tracking issues: https://github.com/jgraving/unwrap/issues/549, and https://gith
 
 Zebra: `zebra_masked5m_k3_log_lin_M0..M4` (and the R `_v1` fits) are the models in use. Their group predictors come from the 3 nearest neighbors. Own speed and neighbor distance are standardized on the log scale, own speed enters as a straight line, and neighbor speed is a shifted geometric mean over the 3 nearest neighbors, `exp(mean(log((d + 0.05 m) / dt)))` (jgraving/unwrap#485). `zebra_masked5m_log_lin_M0..M4` are the same five models on the all-neighbor table (`UNWRAP_ZEBRA_NEIGHBOR_K=all`), for the sensitivity analysis. `zebra_masked5m_k3_log_lin_loio_v1` is the R leave-one-zebra-out cache.
 
-`zebra_masked5m_k3_log_lin_spread_M0..M4` and `zebra_masked5m_log_lin_spread_M0..M4` are the same models with neighbor alignment as the angular spread of the neighbors' headings, `sqrt(2 * (1 - R))` with R their mean resultant length, sign reversed so that larger means more aligned, then standardized. Priors, sampler settings and seed are the same (4 chains x 2,000 draws, tune 2,000, target_accept 0.95, seed 42). Over these ten fits and the two `hac_*_spread_*` refits: 0 divergences, max R-hat 1.0066, min bulk ESS 1,162. `notebooks/zebra_group_escape/alignment_form.py` in jgraving/unwrap compares the final model with the same model on R itself, whose fit (`zebra_masked5m_k3_log_lin_align01_M2`) is on the branch `zebra-align01-fits`. The R versions are `zebra_masked5m_k3_log_lin_spread_M0_v1..M4_v1` and `hac_r_zebra_masked5m_k3_log_lin_spread_M2_every2` (0 divergences, max R-hat 1.0047, min bulk ESS 1,549, min tail ESS 1,662). M0, M1, M3 and M4 do not use alignment, so their R fits were sampled on the table with R itself as the alignment column and kept: every column they use, their Stan code and their Stan data are identical in the two tables. Their stored table hash was updated, and the name and hash they were sampled under are in `carried_from` in their metadata. `zebra_masked5m_k3_log_lin_spread_loio_v1` is their R leave-one-zebra-out cache.
+`zebra_masked5m_k3_log_lin_spread_M0..M4` and `zebra_masked5m_log_lin_spread_M0..M4` are the same models with neighbor alignment as the angular spread of the neighbors' headings, `sqrt(2 * (1 - R))` with R their mean resultant length, sign reversed so that larger means more aligned, then standardized. Priors, sampler settings and seed are the same (4 chains x 2,000 draws, tune 2,000, target_accept 0.95, seed 42). Over these ten fits and the two `hac_*_spread_*` refits: 0 divergences, max R-hat 1.0066, min bulk ESS 1,162. `notebooks/zebra_group_escape/checks/alignment_measure.py` in jgraving/unwrap compares the final model with the same model on R itself, whose fit (`zebra_masked5m_k3_log_lin_align01_M2`) is on the branch `zebra-align01-fits`. The R versions are `zebra_masked5m_k3_log_lin_spread_M0_v1..M4_v1` and `hac_r_zebra_masked5m_k3_log_lin_spread_M2_every2` (0 divergences, max R-hat 1.0047, min bulk ESS 1,549, min tail ESS 1,662). M0, M1, M3 and M4 do not use alignment, so their R fits were sampled on the table with R itself as the alignment column and kept: every column they use, their Stan code and their Stan data are identical in the two tables. Their stored table hash was updated, and the name and hash they were sampled under are in `carried_from` in their metadata. `zebra_masked5m_k3_log_lin_spread_loio_v1` is their R leave-one-zebra-out cache.
 
 `zebra_before_after_by_flight_integrated` (Python) and `zebra_before_after_by_flight_v1` (R, Stan) are the model of the headings before and after the approach, without the neighbors (`notebooks/zebra_group_escape/before_after.py` in jgraving/unwrap): 4 chains x 2,000 draws, tune 2,000, target_accept 0.95, seed 42. Python: 0 divergences, max R-hat 1.008, min ESS 506. R: 0 divergences, max R-hat 1.009, min ESS 766. Its checks on thinned steps and with other priors are on the branch `zebra-before-after`, which holds the commit that unwrap pins.
 
@@ -149,7 +149,7 @@ The density–order model with a mean direction sampled for each locust (`own_di
 - `locust_density_own_direction_t_density.nc` (density only)
 - `locust_density_own_direction_intercept.nc` (intercept only)
 - `locust_density_own_direction_t_densityxt_order_integrated.nc` (density × order with the directions integrated out, 1,000 draws): the reported density × order fit.
-- `locust_density_own_direction_{t_densitypt_order,t_order,t_density,intercept}_integrated.nc`: the other four predictor sets with the directions integrated out, with the same settings, also reported. `notebooks/locust_marching/compare_integrated.py` in jgraving/unwrap compares all five with the sampled fits.
+- `locust_density_own_direction_{t_densitypt_order,t_order,t_density,intercept}_integrated.nc`: the other four predictor sets with the directions integrated out, with the same settings, also reported. `notebooks/locust_marching/checks/integrated_directions.py` in jgraving/unwrap compares all five with the sampled fits.
 
 ## `fit_cache/locust_direction_*` and `locust_mix_*` — locust direction choice
 
@@ -193,7 +193,7 @@ The R correlated-steps notebook loads these. All have 4 chains, no divergences a
 
 ## `fit_cache/beetles_loio_refit_light_without_7.nc` — LOIO exact refit
 
-The beetle light model refitted without beetle 7, whose PSIS LOIO estimate had Pareto k̂ 0.74. It uses the same priors, sampler settings and seed as `beetles_fit` (4 chains × 2,000 draws, seed 42). It had 0 divergences and max R-hat 1.003. It was made by `notebooks/beetle_light_pollution/exact_loio.py` in jgraving/unwrap.
+The additive beetle model (`beetles_fit`: light as separate effects on direction and concentration, called `additive` in the current tables and `light` when this file was made) refitted without beetle 7, whose PSIS LOIO estimate had Pareto k̂ 0.74. It uses the same priors, sampler settings and seed as `beetles_fit` (4 chains × 2,000 draws, seed 42). It had 0 divergences and max R-hat 1.003. It was made by `notebooks/beetle_light_pollution/checks/exact_loio.py` in jgraving/unwrap.
 
 ## `fit_cache/beetles_loio_{light,pooled,additive,baseline}.csv` — beetle LOIO tables
 
@@ -210,7 +210,7 @@ Two refits of the bat vMU (`bats_vmu_h2`) that differ only in their treatment te
 - `bats_vmu_h2_pooled.nc`: one eye-cover indicator (Eye cover, + Magnet and + Anosmia against Control) in place of the three group contrasts in `mu`, `kappa` and the directed weight.
 - `bats_vmu_h2_null.nc`: no treatment terms.
 
-They use the same priors, sampler settings and seed as `bats_vmu_h2` (4 chains, tune 2000, draws 4000, target_accept 0.9, seed 123). They were fitted with `notebooks/bat_homing/loio/fit.py` in jgraving/unwrap. Gates (`*.gate.json`): pooled R-hat 1.005, bulk ESS 964, tail ESS 1628, 0 divergences; null R-hat 1.004, bulk ESS 1065, tail ESS 1917, 0 divergences. The between-bat concentration of directions has a LogNormal(log 30, 0.5) prior.
+They use the same priors, sampler settings and seed as `bats_vmu_h2` (4 chains, tune 2000, draws 4000, target_accept 0.9, seed 123). They were fitted with `notebooks/bat_homing/checks/treatment_loio/fit.py` in jgraving/unwrap. Gates (`*.gate.json`): pooled R-hat 1.005, bulk ESS 964, tail ESS 1628, 0 divergences; null R-hat 1.004, bulk ESS 1065, tail ESS 1917, 0 divergences. The between-bat concentration of directions has a LogNormal(log 30, 0.5) prior.
 
 ## `fit_cache/hac_locust_density_own_direction_*_integrated_every*` — the full locust density–order model on thinned steps
 
@@ -222,7 +222,7 @@ The `every2` table has 9,621 steps, `every2_other` 9,394 and `every3` 6,483.
 
 ## `fit_cache/locust_density_own_direction_t_densityxt_order_integrated_log_*` — log link in the full locust model
 
-The integrated density × order model on all steps with a log link instead of softplus: on both concentrations with matched (`log_matched`) or wide (`log_wide`) priors, on the headings' concentration only (`log_kappa_only`), or on the agreement between locusts only (`log_kmu_only`). The links and priors are in each `.meta.json`; `notebooks/locust_marching/own_direction_link.py` fits and compares them. Same sampler settings and seed. All four pass the gates with 0 divergences (max R-hat 1.007, min bulk ESS 963, min tail ESS 1,125). They are a comparison and not used by the study.
+The integrated density × order model on all steps with a log link instead of softplus: on both concentrations with matched (`log_matched`) or wide (`log_wide`) priors, on the headings' concentration only (`log_kappa_only`), or on the agreement between locusts only (`log_kmu_only`). The links and priors are in each `.meta.json`. They were fitted by `notebooks/locust_marching/own_direction_link.py`, which has since been replaced by `checks/link.py` and the fits in `checks/link/`. Same sampler settings and seed. All four pass the gates with 0 divergences (max R-hat 1.007, min bulk ESS 963, min tail ESS 1,125). They are a comparison and not used by the study.
 
 ## How to cite
 
