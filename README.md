@@ -197,7 +197,12 @@ The additive beetle model (`beetles_fit`: light as separate effects on direction
 
 ## `fit_cache/beetles_loio_{light,pooled,additive,baseline}.csv` — beetle LOIO tables
 
-Each beetle's leave-one-individual-out ELPD and Pareto k̂ (PSIS) under the four beetle models, for the comparison panel of the beetle figure. Written by `notebooks/beetle_light_pollution/fit.py --loio` in jgraving/unwrap. In the archive, and in this repository before they moved, they are `loio/beetle_light/loio_{light,pooled,additive,baseline}.csv`.
+Each beetle's leave-one-individual-out ELPD and Pareto k̂ under the four beetle models, for the comparison panel of the beetle figure, written by `notebooks/beetle_light_pollution/checks/exact_loio.py` in jgraving/unwrap. The scores are from PSIS, except those of beetles with k̂ above 0.7, which come from a refit without that beetle (`method` is `exact_refit`, and `pareto_k` keeps the PSIS value). `beetles_loio_summary.json` has the comparison before and after the refits, with their convergence checks.
+
+- `beetles_loio_refit_pooled_without_3.nc`: the model that pools directions in both conditions, without beetle 3 (k̂ 0.83). 0 divergences, max R-hat 1.0013, min bulk ESS 1,592, min tail ESS 1,512.
+- `beetles_loio_refit_baseline_without_6.nc`: the model without light terms, without beetle 6 (k̂ 0.78). 0 divergences, max R-hat 1.0011, min bulk ESS 3,002, min tail ESS 3,844.
+
+Both use the priors, sampler settings and seed of the full fits (4 chains × 2,000 draws, tune 2,000, target_accept 0.9, seed 42). The earlier tables, from PSIS alone and with k̂ computed as if the draws were independent, are in the history at 51d090c3. There beetle 7 of the additive model had k̂ 0.74. It is now 0.58, so that score is from PSIS again and the refit above is no longer used.
 
 ## `fit_cache/bats_{vm,vmu}_ad_v1` — bat fits on the average direction to the lake
 
