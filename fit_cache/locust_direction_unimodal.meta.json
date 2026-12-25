@@ -1,49 +1,51 @@
 {
+  "data_sha256": "3735da34fd39fd02e69f80c01becfc69a547b3b34e8947a73b971c48bc64716b",
   "extra": {
-    "draws": 1000,
+    "direction_prior": "concentration of the individual directions LogNormal(log(30), 0.3)",
+    "draws": 4000,
     "mean_link": "identity",
     "model": "locust_direction_unimodal",
     "seed": 42,
     "target_accept": 0.9,
-    "tune": 2000
+    "tune": 4000
   },
   "n_posterior_vars": 8,
   "posterior_shapes": {
     "kappa": [
       4,
-      1000,
-      52
+      4000,
+      51
     ],
     "kappa_log": [
       4,
-      1000,
-      52
+      4000,
+      51
     ],
     "kappa_log_pop": [
       4,
-      1000
+      4000
     ],
     "kappa_sigma": [
       4,
-      1000
+      4000
     ],
     "mu": [
       4,
-      1000,
-      52
+      4000,
+      51
     ],
     "mu_kappa": [
       4,
-      1000
+      4000
     ],
     "mu_pop": [
       4,
-      1000
+      4000
     ],
     "mu_raw": [
       4,
-      1000,
-      52
+      4000,
+      51
     ]
   },
   "posterior_vars": [
@@ -56,5 +58,5 @@
     "mu_pop",
     "mu_raw"
   ],
-  "sha256": "62c681aa3ac250a5a282afd224004d31b1d2ca8930edc5deb4ade48f29d33b4d"
+  "sha256": "4cae3d3bf62562d44fc4ad3452ab0de2c17ca1283d828f1bc0f7599e57bda749"
 }

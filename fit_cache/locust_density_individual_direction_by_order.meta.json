@@ -1,5 +1,5 @@
 {
-  "data_sha256": "f7f2691511d3a6b034ce0349adbcc14e815d21d9b056b4eb15633e645e47b268",
+  "data_sha256": "19d27e5ad06bda3737a02a38a53041a4774f4599dce7de5a2a0a449248e456b0",
   "extra": {
     "adaptation": "low_rank",
     "agreement_priors": "HalfNormal(5)",
@@ -18,7 +18,7 @@
     "is_L0|locust_L0": [
       4,
       3000,
-      81
+      83
     ],
     "is_L0|locust_L0_kappa": [
       4,
@@ -36,7 +36,7 @@
     "is_L2|locust_L2": [
       4,
       3000,
-      71
+      74
     ],
     "is_L2|locust_L2_kappa": [
       4,
@@ -45,7 +45,7 @@
     "is_L3|locust_L3": [
       4,
       3000,
-      72
+      73
     ],
     "is_L3|locust_L3_kappa": [
       4,
@@ -54,7 +54,7 @@
     "is_L4|locust_L4": [
       4,
       3000,
-      75
+      78
     ],
     "is_L4|locust_L4_kappa": [
       4,
@@ -63,7 +63,7 @@
     "is_L5|locust_L5": [
       4,
       3000,
-      82
+      83
     ],
     "is_L5|locust_L5_kappa": [
       4,
@@ -72,7 +72,7 @@
     "kappa_1|animal_id_offset": [
       4,
       3000,
-      444
+      454
     ],
     "kappa_1|animal_id_sigma": [
       4,
@@ -115,5 +115,5 @@
     "kappa_t_density:t_order",
     "kappa_t_order"
   ],
-  "sha256": "c7853b5d45051a4e90a0e853a854d253b229a00807e0142636bb58765d0554b0"
+  "sha256": "93394b3ed2eea7731b747e22b4ea96702099b05dab545d3d8ee7e17e6f377c73"
 }
