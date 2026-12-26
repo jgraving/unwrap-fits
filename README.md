@@ -50,7 +50,7 @@ Tracking issues: https://github.com/jgraving/unwrap/issues/549, and https://gith
 - `data_rows/<sha256>.json.gz` — rows of the pinned study tables, named by the fingerprint their fits record, so you can check a fit's input exactly.
 - File names start with the study: `beetles_*`, `locust_*` (direction choice and density/order), `zebra_*`, `bats_*`, `periwinkles_*`, `periodic_*` and `circular_regression_*`.
 
-Beetles: `beetles_no_treatment_fit_r`, `beetles_turn_fit_r` and `beetles_per_treatment_fit_r` are the R versions of the three simpler models on the beetle page (no treatment effect, the same turn for all beetles, one direction per treatment). The full model is `beetles_light_fit_r`.
+Beetles: `beetles_no_treatment_fit_r`, `beetles_turn_fit_r` and `beetles_per_treatment_fit_r` are the R versions of the three simpler models on the beetle page (no treatment effect; a direction with the light off plus a turn, both varying between beetles; a separate direction per treatment). The full model is `beetles_light_fit_r`.
 
 Zebra: `zebra_masked5m_k3_log_lin_M0..M4` (and the R `_v1` fits) are the models in use. Their group predictors come from the 3 nearest neighbors. Own speed and neighbor distance are standardized on the log scale, own speed enters as a straight line, and neighbor speed is a shifted geometric mean over the 3 nearest neighbors, `exp(mean(log((d + 0.05 m) / dt)))` (jgraving/unwrap#485). `zebra_masked5m_log_lin_M0..M4` are the same five models on the all-neighbor table (`UNWRAP_ZEBRA_NEIGHBOR_K=all`), for the sensitivity analysis. `zebra_masked5m_k3_log_lin_loio_v1` is the R leave-one-zebra-out cache.
 
