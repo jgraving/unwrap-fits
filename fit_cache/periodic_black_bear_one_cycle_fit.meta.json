@@ -1,0 +1,59 @@
+{
+  "data_sha256": "140de4ad7149306c0628653340e49c06567ca5b8986e4c627710c9d814a65760",
+  "extra": {
+    "draws": 1000,
+    "model": "periodic_black_bear_one_cycle",
+    "seed": 42,
+    "tune": 1000
+  },
+  "n_posterior_vars": 8,
+  "posterior_shapes": {
+    "1|Site": [
+      4,
+      1000,
+      100
+    ],
+    "1|Site_sigma": [
+      4,
+      1000
+    ],
+    "Intercept": [
+      4,
+      1000
+    ],
+    "Season": [
+      4,
+      1000,
+      1
+    ],
+    "cos24": [
+      4,
+      1000
+    ],
+    "cos24:Season": [
+      4,
+      1000,
+      1
+    ],
+    "sin24": [
+      4,
+      1000
+    ],
+    "sin24:Season": [
+      4,
+      1000,
+      1
+    ]
+  },
+  "posterior_vars": [
+    "1|Site",
+    "1|Site_sigma",
+    "Intercept",
+    "Season",
+    "cos24",
+    "cos24:Season",
+    "sin24",
+    "sin24:Season"
+  ],
+  "sha256": "9e2a7146e3991e23b034da4c636a99a591116c0a8ff1dcc9aec720a27efc3708"
+}
