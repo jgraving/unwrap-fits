@@ -20,7 +20,7 @@ The earlier versions of these files are in the archive. Both changes are describ
 
 These locust files are still on the old steps, and no figure or notebook result uses them: `locust_density_hier*`, `hac_locust_density_hier_*`, `locust_d_final`, `locust_d_hier_*`, the `_ta95` and `_log_*` tests, `hac_locust_density_own_direction_t_densityxt_order_every2` (sampled directions) and the locust fits in `checks/`.
 
-Also added: `checks/`, the fits behind the December 2026 prior and link checks (see `checks/README.md`). The check scripts in jgraving/unwrap load some of them. No notebook or figure does.
+Also added: `checks/`, the fits behind the December 2026 prior and link checks, and a hidden Markov model of the bat flights in `checks/bat_hmm/` (see `checks/README.md`). The check scripts in jgraving/unwrap load some of them. No notebook or figure does.
 
 Also added: the zebra fits whose names contain `_spread`, with neighbor alignment as the angular spread of the neighbors' headings (see the Zebra paragraph below), and the rows of their four tables in `fit_cache/data_rows/`. The fits they follow, without `_spread`, are unchanged.
 

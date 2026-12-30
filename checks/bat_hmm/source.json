@@ -1,0 +1,23 @@
+{
+ "hmm_full": {
+  "chains": 4,
+  "draws_per_chain": 4000,
+  "kept_per_chain": 1000,
+  "bytes": 37228809,
+  "sha256": "cd67b6fd81d6db12460b267a46dd40f109c223455e787503b62a1a29050e38a1"
+ },
+ "hmm_pooled": {
+  "chains": 4,
+  "draws_per_chain": 14000,
+  "kept_per_chain": 1000,
+  "bytes": 126644745,
+  "sha256": "0d7a0773b4438e2adb165b603488f4430a2671ddeb127f88643083a5384cc651"
+ },
+ "hmm_null": {
+  "chains": 4,
+  "draws_per_chain": 14000,
+  "kept_per_chain": 1000,
+  "bytes": 124848255,
+  "sha256": "1be3d88b0a9752ccf90c379d64da0d18696f6e822d5b80a7299e24c3df9467af"
+ }
+}
