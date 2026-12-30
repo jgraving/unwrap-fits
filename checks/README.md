@@ -28,3 +28,14 @@ These fits are a record. No notebook or figure loads them, but some check script
 | `failed/locust_final.nc` | density × order, with the final model's sampler settings. **Failed on R-hat. Do not use its estimates.** |
 
 The locust density–order fits give locusts under the same stimulus one shared mean direction. That model has been replaced by one with a mean direction for each locust.
+
+`bat_hmm/`: a hidden Markov model of the bat flights, in which successive steps depend on each other. Loaded by the scripts in `notebooks/bat_homing/checks/hmm/` in jgraving/unwrap (jgraving/unwrap#775).
+
+| File | Fit |
+|---|---|
+| `hmm_full.nc` | an effect of every treatment. 4 chains of 4,000 draws: max R-hat 1.006, min bulk ESS 565, min tail ESS 873, no divergences |
+| `hmm_pooled.nc` | one effect of covered eyes. 4 chains of 14,000 draws: max R-hat 1.003, min bulk ESS 1,695, min tail ESS 832, no divergences |
+| `hmm_null.nc` | no treatment effects. 4 chains of 14,000 draws: max R-hat 1.005, min bulk ESS 1,338, min tail ESS 686, no divergences |
+| `source.json` | the number of draws, size and SHA-256 of each complete fit |
+
+The convergence numbers are those of the complete fits. The files here hold 1,000 evenly spaced draws of each chain in single precision, because two of the complete fits are over 100 MB. The models were sampled with NumPyro on the bat steps of the study, which are calculated from the tracks of Goldshtein et al. (2024), [doi:10.17632/fr48bmnhxj.1](https://doi.org/10.17632/fr48bmnhxj.1), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
