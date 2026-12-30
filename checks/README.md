@@ -29,6 +29,16 @@ These fits are a record. No notebook or figure loads them, but some check script
 
 The locust density–order fits give locusts under the same stimulus one shared mean direction. That model has been replaced by one with a mean direction for each locust.
 
+`autoregression/`: an autoregressive model of the marching locusts, on the steps of 9 body lengths. Written and loaded by `notebooks/locust_marching/checks/autoregression.py` in jgraving/unwrap.
+
+| File | Fit |
+|---|---|
+| `locusts.nc` | density × order with a pull toward the previous heading. Passes all checks: max R-hat 1.005, min bulk ESS 1,361, min tail ESS 1,171, no divergences |
+| `every_7th_step_0.nc` to `every_7th_step_6.nc` | the study's density × order model on every 7th step, from each of the first 7 steps. All pass the checks: max R-hat 1.010, min bulk ESS 1,372, min tail ESS 1,712, no divergences |
+| `simulated_123.nc` to `simulated_126.nc` | the autoregressive model on data simulated from it, one seed each. All pass the checks: max R-hat 1.010, min bulk ESS 475, min tail ESS 579, no divergences |
+
+The posteriors leave out the standardized offsets, which follow from the other parameters, and are stored as float32.
+
 `bat_hmm/`: a hidden Markov model of the bat flights, in which successive steps depend on each other. Loaded by the scripts in `notebooks/bat_homing/checks/hmm/` in jgraving/unwrap (jgraving/unwrap#775).
 
 | File | Fit |
