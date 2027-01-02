@@ -1,0 +1,85 @@
+{
+  "data_sha256": "8057d5ba7a1eddacc3ad65ffc40d16f5c0fc9926ac14fd314ed249546f0bb1fa",
+  "extra": {
+    "chains": 4,
+    "draws": 2000,
+    "model": "zebra_group_escape: consensus",
+    "n_obs": 5652,
+    "neighbors": "same",
+    "sampler": "numpyro",
+    "script": "notebooks/zebra_group_escape/checks/consensus.py",
+    "seed": 42,
+    "target_accept": 0.95,
+    "tune": 2000
+  },
+  "n_posterior_vars": 12,
+  "posterior_shapes": {
+    "nbr_Approach": [
+      4,
+      2000
+    ],
+    "nbr_Approach_sd": [
+      4,
+      2000
+    ],
+    "nbr_Approach_zebra": [
+      4,
+      2000,
+      59
+    ],
+    "nbr_Intercept": [
+      4,
+      2000
+    ],
+    "nbr_Intercept_sd": [
+      4,
+      2000
+    ],
+    "nbr_Intercept_zebra": [
+      4,
+      2000,
+      59
+    ],
+    "own_Approach": [
+      4,
+      2000
+    ],
+    "own_Approach_sd": [
+      4,
+      2000
+    ],
+    "own_Approach_zebra": [
+      4,
+      2000,
+      59
+    ],
+    "own_Intercept": [
+      4,
+      2000
+    ],
+    "own_Intercept_sd": [
+      4,
+      2000
+    ],
+    "own_Intercept_zebra": [
+      4,
+      2000,
+      59
+    ]
+  },
+  "posterior_vars": [
+    "nbr_Approach",
+    "nbr_Approach_sd",
+    "nbr_Approach_zebra",
+    "nbr_Intercept",
+    "nbr_Intercept_sd",
+    "nbr_Intercept_zebra",
+    "own_Approach",
+    "own_Approach_sd",
+    "own_Approach_zebra",
+    "own_Intercept",
+    "own_Intercept_sd",
+    "own_Intercept_zebra"
+  ],
+  "sha256": "8327e82b91c6a5128b8a7f9bfb4696c7f97ae73213a050fbb0b84219af433bdc"
+}
