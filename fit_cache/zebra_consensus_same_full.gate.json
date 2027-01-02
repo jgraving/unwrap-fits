@@ -1,0 +1,13 @@
+{
+  "divergences": 0,
+  "flagged": 0,
+  "max_r_hat": 1.0026226275354528,
+  "min_ess_bulk": 2279.3782289715245,
+  "name": "same_full",
+  "n_obs": 5652,
+  "tune": 2000,
+  "draws": 2000,
+  "chains": 4,
+  "target_accept": 0.95,
+  "random_seed": 42
+}
